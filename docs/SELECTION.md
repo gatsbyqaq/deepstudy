@@ -47,34 +47,30 @@ MVP 用 `src/data/grammar.js` 里写好的讲解。界面标明「预生成，�
 
 ## 4. 词形还原
 
-设计稿原文没有读到，规则按 ECDICT README 的「词干查询」实现，不另造一套词干算法当正文。
+按 SPEC §7，用 ECDICT 的 exchange 当不规则表。
 
 https://github.com/skywind3000/ECDICT#词形变化
 
 顺序：
 
-1. 规范化：小写，弯引号拉直，`n't` / `'s` / `'ve` / `'re` / `'ll` / `'d` / `'m` 去掉。`can't` → `can`，`won't` → `will`。
-2. exchange 表优先。`0:` 是原形；词头上的 `p/d/i/3/r/t/s` 指向变形。例如 `gave` → `give`，`ridiculed` → `ridicule`，`teeth` → `tooth`，`mice` → `mouse`，`didn't` → `did` → `do`。
-3. 词本身是词头就用它。所以 `teacher`、`morning` 不会被切掉。
-4. 还没有，才按词尾试，而且候选必须在词典里：`-ies/-ves/-es/-s`、`-ied/-ed`、`-ing`。比较级 `-er/-est` 只信 exchange，避免把 teacher 收成 teach。
-5. 都没有就保留原词，界面写「词典未收录」。
+1. 不规则表：`ran` → `run`，`went` → `go`，`better` → `good`，`wolves` → `wolf`。
+2. 词性：`saw` 前有限定词时保持名词，否则 `see`；`leaves` 名词 → `leaf`，动词 → `leave`。
+3. 词尾 `-s -es -ies -ed -ing -er -est`，词干必须在词典里。词本身已是词头、且不在不规则表里时保持原词，所以 `teacher` 不会收成 `teach`。
+4. `don't` 拆成 `do` 和 `n't`（`not`）。所有格 `'s` 不查词。
+5. 阅读用文章里写好的 `token.lemma`，不在点击时再还原。搜索走同一个函数。
 
 测试：`node scripts/test-lemma.mjs`。
 
-## 5. 150 篇文章
+## 5. 文章
 
-唯一正文来源：
+设计稿要求当代说明文，A2–B2，每篇 250–450 词，12 个主题。伊索寓言太短、语言也旧，已换掉。
 
-- 书名：Three Hundred Aesop’s Fables
-- 作者：Aesop
-- 译者：George Fyler Townsend（1814–1900）。https://en.wikipedia.org/wiki/George_Fyler_Townsend
-- Project Gutenberg eBook #21  
-  https://www.gutenberg.org/ebooks/21  
-  纯文本：https://www.gutenberg.org/cache/epub/21/pg21.txt
-- 许可：正文为公有领域。美国：远早于 1929 年出版。中国：自然人著作财产权为作者终生加 50 年（译者 1900 年去世）。Gutenberg 对电子书包装的许可全文在 `content/GUTENBERG-LICENSE.txt`。
-- 每篇保留作者、译者、来源链接和许可。脚本会删掉前言、脚注和索引，并把纯文本里代替小型大写的全大写开头改成普通句首。没有改写故事。
-- 从解析出的 313 则里选 150 则：约 70–260 词，偏短、生僻旧词少。`The Æthiop` 不收。12 篇熟悉的故事标成精选，今日页固定为 The Hare and the Tortoise。
-- 清单：`content/manifest-150.json`。全文：`src/data/articles.json`。
-- 重做：`python3 scripts/build_articles.py`（会重新下载 Gutenberg #21）。
+现在的正文是 Simple English Wikipedia 的句界摘录，作者 Wikipedia contributors，**CC BY-SA 4.0**。
 
-没有抓新闻、没有用 News in Levels、VOA 或简版维基百科。那些要么有版权，要么是 CC BY-SA，需要另作相同方式共享，这次不混进语料。
+- 许可：https://creativecommons.org/licenses/by-sa/4.0/
+- 站点：https://simple.wikipedia.org/
+- 说明：`content/LICENSE.md`
+- 已入库 31 篇（词数都在 250–450，等级 A2/B1/B2，覆盖 12 个主题里的大部分）。清单 `content/manifest-150.json`。
+- 脚本 `node scripts/build_articles.mjs` 会继续向 150 篇收。这次再拉时 Wikimedia API 返回 429，没有继续下载。
+
+没有抓 NYT、BBC 或其他有版权的新闻正文。

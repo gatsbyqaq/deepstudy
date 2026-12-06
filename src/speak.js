@@ -13,7 +13,7 @@ function localEnglishVoice() {
   );
 }
 
-export function speak(text) {
+export function speak(text, lang = "en-US") {
   return new Promise((resolve) => {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
       resolve("这台浏览器没有语音合成。");
@@ -34,7 +34,7 @@ export function speak(text) {
         return;
       }
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = voice.lang || "en-US";
+      utterance.lang = lang || voice.lang || "en-US";
       utterance.voice = voice;
       utterance.onend = () => resolve("已用本机语音读完。");
       utterance.onerror = () => resolve("本机语音没有读出来。");

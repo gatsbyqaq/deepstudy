@@ -1,8 +1,8 @@
 # DeepStudy
 
-给中国用户用的英语阅读练习。起点按 CET-4。这一期是 150 篇公有领域寓言、点词、预生成语法讲解和复习卡片。不抓有版权的正文，不接模型密钥，也不开通线上 Supabase。
+给中国用户用的英语阅读练习。起点 CET-4。界面按设计稿：今日、阅读器、知识库、复习、推送设置。文章是 Simple English Wikipedia 的 CC BY-SA 4.0 摘录（目前 31 篇，250–450 词，A2–B2）。不抓有版权的正文，不接模型密钥，也不开通线上 Supabase。
 
-设计稿 `SPEC.md` 没有随任务展开。和稿子可能不一致的地方写在 [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)。选型写在 [docs/SELECTION.md](docs/SELECTION.md)。
+仍不清楚的地方在 [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)。选型在 [docs/SELECTION.md](docs/SELECTION.md)。文章许可在 [content/LICENSE.md](content/LICENSE.md)。
 
 ## 本地运行
 
@@ -12,14 +12,12 @@ npm test
 npm run dev
 ```
 
-浏览器打开 http://127.0.0.1:5173 。不登录也能走完流程，数据在这台浏览器的 `localStorage`（`deepstudy.v1`）。
+浏览器打开 http://127.0.0.1:5173 。首次是四步引导。演示验证码 `246810`，不会发邮件。数据在 `localStorage` 的 `deepstudy.v2`。
 
-演示登录：任意邮箱，验证码 `246810`。不会发邮件。
-
-重新生成文章或词典（需要能访问 gutenberg.org 和 GitHub）：
+重新生成文章或词典：
 
 ```bash
-python3 scripts/build_articles.py
+node scripts/build_articles.mjs
 python3 scripts/build_dict.py
 ```
 
@@ -27,11 +25,9 @@ python3 scripts/build_dict.py
 
 ## 页面
 
-- 今日：`#/today`
-- 文库：`#/catalog`
-- 阅读器：`#/read/the-hare-and-the-tortoise`（点词，段末「没看懂」）
-- 知识库：`#/library`
-- 复习：`#/review`
-- 我的和推送：`#/me`
-
-浅色 / 深色在「我的」里切换。
+- 今日：`/today`
+- 阅读器：`/read/:id`（点词；长按句子后点「没看懂」）
+- 知识库：`/kb`
+- 复习：`/review`
+- 推送：`/me/schedule`
+- 我的：`/me`

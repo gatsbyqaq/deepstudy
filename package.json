@@ -6,12 +6,16 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "articles": "python3 scripts/build_articles.py",
+    "articles": "node scripts/build_articles.mjs",
     "dict": "python3 scripts/build_dict.py",
     "test": "node scripts/test-lemma.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.65.2",
     "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "@fontsource/source-serif-4": "^5.3.1",
+    "lucide": "^1.88.0"
   }
 }
