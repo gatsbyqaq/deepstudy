@@ -29,6 +29,23 @@ let deleteError = "";
 let answering = false;
 
 const app = document.querySelector("#app");
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+function withBase(path) {
+  const query = path.indexOf("?");
+  const pathname = query === -1 ? path : path.slice(0, query);
+  const search = query === -1 ? "" : path.slice(query);
+  const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return `${BASE}${normalized}${search}`;
+}
+
+function appPathname() {
+  const path = location.pathname;
+  if (!BASE) return path || "/";
+  if (path === BASE) return "/";
+  if (path.startsWith(`${BASE}/`)) return path.slice(BASE.length) || "/";
+  return path || "/";
+}
 
 function h(tag, attrs = {}, kids = []) {
   const node = document.createElement(tag);
@@ -49,9 +66,9 @@ function h(tag, attrs = {}, kids = []) {
 }
 
 function persist() { saveState(state); }
-function go(path) { history.pushState({}, "", path); pop = null; sheet = null; toolbar = null; draw(); }
+function go(path) { history.pushState({}, "", withBase(path)); pop = null; sheet = null; toolbar = null; draw(); }
 function route() {
-  const parts = location.pathname.split("/").filter(Boolean);
+  const parts = appPathname().split("/").filter(Boolean);
   return { parts, path: "/" + parts.join("/") };
 }
 
@@ -79,9 +96,9 @@ function tabbar() {
     ["/review", "repeat", "复习"],
     ["/me", "user-round", "我的"],
   ];
-  const current = location.pathname;
+  const current = appPathname();
   return h("nav", { class: "tabbar" }, items.map(([href, name, label]) => {
-    const link = h("a", { href, class: current === href || (href === "/kb" && current.startsWith("/kb")) || (href === "/review" && current === "/review") ? "is-on" : "", onClick: (event) => { event.preventDefault(); go(href); } }, [icon(name, 24), label]);
+    const link = h("a", { href: withBase(href), class: current === href || (href === "/kb" && current.startsWith("/kb")) || (href === "/review" && current === "/review") ? "is-on" : "", onClick: (event) => { event.preventDefault(); go(href); } }, [icon(name, 24), label]);
     if (href === "/review" && due > 0) link.append(h("span", { class: "badge num" }, due > 99 ? "99+" : String(due)));
     return link;
   }));
@@ -1003,8 +1020,8 @@ function draw() {
   closePop(false);
   if (!sheet) closeSheet(false);
   if (!toolbar) document.querySelector(".toolbar")?.remove();
-  if (!state.onboarded && location.pathname !== "/welcome") {
-    history.replaceState({}, "", "/welcome");
+  if (!state.onboarded && appPathname() !== "/welcome") {
+    history.replaceState({}, "", withBase("/welcome"));
   }
   const { parts } = route();
   let view;
@@ -1028,7 +1045,7 @@ function draw() {
 window.addEventListener("popstate", draw);
 
 export async function start() {
-  if (location.pathname === "/") history.replaceState({}, "", state.onboarded ? "/today" : "/welcome");
+  if (appPathname() === "/") history.replaceState({}, "", withBase(state.onboarded ? "/today" : "/welcome"));
   const fonts = document.fonts;
   if (fonts?.load) {
     await Promise.race([
