@@ -3,7 +3,7 @@ import { POINTS, analyzeSentence } from "./grammar.js";
 import { icon } from "./icons.js";
 import { dictionary } from "./dict.js";
 import { orderSenses, splitSenses } from "./gloss.js";
-import { analyze, isProperNoun } from "./lemma.js";
+import { analyze, groupTokens, isProperNoun } from "./lemma.js";
 import { INTERVALS, addDays, dueLabel, formatMonthDay, groupKey, nextInterval, studyDate } from "./srs.js";
 import { pronunciationAvailability, speak } from "./speak.js";
 import {
@@ -95,10 +95,10 @@ function sensesOf(translation) {
   return splitSenses(translation);
 }
 
-function motionMs() {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue("--pop-ms");
+function motionMs(variable = "--pop-ms", fallback = 320) {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(variable);
   const value = parseFloat(raw);
-  return Number.isFinite(value) ? value : 320;
+  return Number.isFinite(value) ? value : fallback;
 }
 
 function ipa(value) {
@@ -197,22 +197,20 @@ function renderRead(id) {
     paragraph.sentences.forEach((sentence) => {
       const line = h("p", { class: "sentence", "data-sid": sentence.id });
       const tokens = sentence.tokens;
-      for (let index = 0; index < tokens.length; index += 1) {
-        const token = tokens[index];
-        if (token.pos === "gap" || token.pos === "punct") {
-          line.append(token.t);
+      for (const group of groupTokens(tokens)) {
+        if (group.kind === "gap") {
+          line.append(group.parts[0].t);
           continue;
         }
-        const proper = isProperNoun(token);
-        const known = !proper && state.settings.showMarks && state.words[token.lemma]?.status === "learning";
-        const word = proper
-          ? h("span", { class: "w" }, token.t)
-          : h("button", { type: "button", class: known ? "w known" : "w", "data-i": index, "data-sid": sentence.id }, token.t);
-        const cluster = [word];
-        while (tokens[index + 1]?.pos === "punct") {
-          index += 1;
-          cluster.push(tokens[index].t);
-        }
+        const cluster = group.parts.map((token) => {
+          if (token.pos === "punct" || token.pos === "gap") return token.t;
+          const index = tokens.indexOf(token);
+          const proper = isProperNoun(token);
+          const known = !proper && state.settings.showMarks && state.words[token.lemma]?.status === "learning";
+          return proper
+            ? h("span", { class: "w" }, token.t)
+            : h("button", { type: "button", class: known ? "w known" : "w", "data-i": index, "data-sid": sentence.id }, token.t);
+        });
         line.append(h("span", { class: "tok" }, cluster));
       }
       line.addEventListener("pointerdown", (event) => startHold(event, article, sentence, line));
@@ -221,12 +219,9 @@ function renderRead(id) {
   });
   const done = h("button", { class: "finish", type: "button", disabled: (progress.max || 0) < 0.95, onClick: () => go(`/read/${id}/done`) }, "完成");
   body.append(h("footer", { class: "article-foot" }, [
-    "来源：",
-    h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, article.sourceName || "来源"),
-    " · 许可：",
-    h("a", { href: article.licenseUrl || "https://creativecommons.org/licenses/by-sa/4.0/", target: "_blank", rel: "noopener" }, article.license || "CC BY-SA 4.0"),
-    " · ",
-    h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, "原文"),
+    h("span", { class: "foot-bit" }, ["来源：", h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, article.sourceName || "来源")]),
+    h("span", { class: "foot-bit" }, [" · 许可：", h("a", { href: article.licenseUrl || "https://creativecommons.org/licenses/by-sa/4.0/", target: "_blank", rel: "noopener" }, article.license || "CC BY-SA 4.0")]),
+    h("span", { class: "foot-bit" }, [" · ", h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, "原文")]),
   ]));
   body.append(done);
   body.style.fontSize = state.settings.fontSize + "px";
@@ -462,7 +457,7 @@ function closeSheet(animate = false) {
   if (!animate || !panel) { scrim?.remove(); panel?.remove(); return; }
   scrim?.classList.add("is-closing");
   panel.classList.add("is-closing");
-  setTimeout(() => { scrim?.remove(); panel.remove(); }, motionMs());
+  setTimeout(() => { scrim?.remove(); panel.remove(); }, motionMs("--out-ms", 200));
 }
 
 function openType(event) {

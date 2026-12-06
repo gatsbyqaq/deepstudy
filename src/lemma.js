@@ -250,4 +250,49 @@ function retouchSpaces(raw, tokens) {
   return tokens.filter((token) => token.t !== "");
 }
 
+function quoteKind(text, open) {
+  if (text === "“" || text === "‘") return "open";
+  if (text === "”" || text === "’") return "close";
+  if (text === '"') return open ? "close" : "open";
+  return "";
+}
+
+// Closing punctuation stays with the previous word. An opening quote stays with the next word.
+export function groupTokens(tokens) {
+  const groups = [];
+  let quoteOpen = false;
+  let pending = [];
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    if (token.pos === "gap") {
+      if (pending.length) groups.push({ kind: "word", parts: pending.splice(0) });
+      groups.push({ kind: "gap", parts: [token] });
+      continue;
+    }
+    if (token.pos === "punct") {
+      const kind = quoteKind(token.t, quoteOpen);
+      if (kind === "open") {
+        pending.push(token);
+        quoteOpen = true;
+        continue;
+      }
+      if (kind === "close") quoteOpen = false;
+      const prev = groups[groups.length - 1];
+      if (prev?.kind === "word" && !pending.length) prev.parts.push(token);
+      else pending.push(token);
+      continue;
+    }
+    const parts = pending.splice(0);
+    parts.push(token);
+    while (tokens[index + 1]?.pos === "punct" && quoteKind(tokens[index + 1].t, quoteOpen) !== "open") {
+      index += 1;
+      if (quoteKind(tokens[index].t, quoteOpen) === "close") quoteOpen = false;
+      parts.push(tokens[index]);
+    }
+    groups.push({ kind: "word", parts });
+  }
+  if (pending.length) groups.push({ kind: "word", parts: pending });
+  return groups;
+}
+
 export { DET };

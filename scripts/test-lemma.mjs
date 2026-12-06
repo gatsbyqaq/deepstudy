@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { isProperNoun, lemmatizeToken, tokenize } from "../src/lemma.js";
+import { groupTokens, isProperNoun, lemmatizeToken, tokenize } from "../src/lemma.js";
 import { groupKey, studyDate } from "../src/srs.js";
 import { orderSenses } from "../src/gloss.js";
 import { defaultSchedule, scheduleSummary } from "../src/store.js";
@@ -44,6 +44,14 @@ assert.equal(period.pos, "punct");
 assert.equal(period.sp, false);
 const comma = names[names.indexOf(queens) + 1];
 assert.equal(comma.t, ",");
+
+const quoted = tokenize('Archie calls Michael the "Meathead" because.', {});
+const meat = groupTokens(quoted).find((group) => group.parts.some((part) => part.t === "Meathead"));
+assert.equal(meat.parts.map((part) => part.t).join(""), '"Meathead"');
+const theWord = groupTokens(quoted).find((group) => group.parts.some((part) => part.t === "the"));
+assert.equal(theWord.parts.map((part) => part.t).join(""), "the");
+const cityLine = groupTokens(tokenize("They live in New York City.", {})).find((group) => group.parts.some((part) => part.t === "City"));
+assert.equal(cityLine.parts.map((part) => part.t).join(""), "City.");
 
 const tokens = tokenize("The saw is sharp, but she saw him. Don't stop.", dict);
 const lemmas = tokens.filter((token) => token.click).map((token) => token.lemma);

@@ -255,7 +255,7 @@ export function seedDemo(articles) {
     state.words[lemma] = {
       lemma,
       savedAt: savedToday,
-      firstArticleId: older.id,
+      firstArticleId: article.id,
       lookupCount: 3,
       lastLookupAt: past,
       status: index === 5 ? "mastered" : "learning",
