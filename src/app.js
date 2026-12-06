@@ -2,13 +2,14 @@ import corpus from "./data/articles.json" with { type: "json" };
 import { POINTS, analyzeSentence } from "./grammar.js";
 import { icon } from "./icons.js";
 import { dictionary } from "./dict.js";
-import { speak } from "./speak.js";
-import { analyze } from "./lemma.js";
-import { addDays, dueLabel, formatMonthDay, nextInterval, studyDate } from "./srs.js";
+import { orderSenses, splitSenses } from "./gloss.js";
+import { analyze, isProperNoun } from "./lemma.js";
+import { INTERVALS, addDays, dueLabel, formatMonthDay, groupKey, nextInterval, studyDate } from "./srs.js";
+import { pronunciationAvailability, speak } from "./speak.js";
 import {
   DEMO_CODE, FREQ, KEY, LEVELS, TOPICS, cefrOf, defaultSchedule, dueItems, freshState,
-  gradeItem, loadState, nextPush, saveGrammarPoint, saveState, saveWord, seedDemo, unsaveWord,
-  weekCount, weekdayName, wordHits,
+  gradeItem, loadState, nextPush, saveGrammarPoint, saveState, saveWord, scheduleSummary, seedDemo, unsaveWord,
+  upcomingCounts, weekCount, weekdayName, wordHits,
 } from "./store.js";
 
 const articles = corpus.articles || corpus;
@@ -22,6 +23,10 @@ let search = "";
 let searching = false;
 let kbTab = "words";
 let held = false;
+let deleteOpen = false;
+let deleteCode = "";
+let deleteError = "";
+let answering = false;
 
 const app = document.querySelector("#app");
 
@@ -56,10 +61,10 @@ function applyTheme() {
 
 function online() { return navigator.onLine; }
 
-function shell(page, { tabs = true, bare = false, narrow = false } = {}) {
+function shell(page, { tabs = true, bare = false, narrow = false, fill = false } = {}) {
   const root = h("div", { class: "app" });
   if (!online()) root.append(h("div", { class: "offline" }, [icon("wifi-off", 16), "离线，显示本机缓存"]));
-  const wrap = h("div", { class: "page" + (bare ? " bare" : "") + (narrow ? " narrow" : "") });
+  const wrap = h("div", { class: "page" + (bare ? " bare" : "") + (narrow ? " narrow" : "") + (fill ? " fill" : "") });
   wrap.append(page);
   root.append(wrap);
   if (tabs) root.append(tabbar());
@@ -83,15 +88,17 @@ function tabbar() {
 }
 
 function primary(label, onClick, opts = {}) {
-  return h("button", { class: "primary" + (opts.block ? " block" : ""), type: "button", disabled: opts.disabled || false, onClick }, label);
+  return h("button", { class: "primary" + (opts.block ? " block" : "") + (opts.start ? " start" : ""), type: "button", disabled: opts.disabled || false, onClick }, label);
 }
 
 function sensesOf(translation) {
-  if (!translation) return [];
-  return translation.split(/；|\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
-    const match = line.match(/^([a-z]+\.)\s*(.*)$/i);
-    return match ? { pos: match[1], zh: match[2] } : { pos: "", zh: line };
-  });
+  return splitSenses(translation);
+}
+
+function motionMs() {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue("--pop-ms");
+  const value = parseFloat(raw);
+  return Number.isFinite(value) ? value : 320;
 }
 
 function ipa(value) {
@@ -192,12 +199,16 @@ function renderRead(id) {
       const tokens = sentence.tokens;
       for (let index = 0; index < tokens.length; index += 1) {
         const token = tokens[index];
-        if (!token.click) {
+        if (token.pos === "gap" || token.pos === "punct") {
           line.append(token.t);
           continue;
         }
-        const known = state.settings.showMarks && state.words[token.lemma]?.status === "learning";
-        const cluster = [h("button", { type: "button", class: known ? "w known" : "w", "data-i": index, "data-sid": sentence.id }, token.t)];
+        const proper = isProperNoun(token);
+        const known = !proper && state.settings.showMarks && state.words[token.lemma]?.status === "learning";
+        const word = proper
+          ? h("span", { class: "w" }, token.t)
+          : h("button", { type: "button", class: known ? "w known" : "w", "data-i": index, "data-sid": sentence.id }, token.t);
+        const cluster = [word];
         while (tokens[index + 1]?.pos === "punct") {
           index += 1;
           cluster.push(tokens[index].t);
@@ -209,6 +220,14 @@ function renderRead(id) {
     });
   });
   const done = h("button", { class: "finish", type: "button", disabled: (progress.max || 0) < 0.95, onClick: () => go(`/read/${id}/done`) }, "完成");
+  body.append(h("footer", { class: "article-foot" }, [
+    "来源：",
+    h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, article.sourceName || "来源"),
+    " · 许可：",
+    h("a", { href: article.licenseUrl || "https://creativecommons.org/licenses/by-sa/4.0/", target: "_blank", rel: "noopener" }, article.license || "CC BY-SA 4.0"),
+    " · ",
+    h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, "原文"),
+  ]));
   body.append(done);
   body.style.fontSize = state.settings.fontSize + "px";
   const head = h("header", { class: "reader-top" }, [
@@ -267,20 +286,18 @@ function startHold(event, article, sentence, line) {
 }
 
 function onWord(event, article, sentence, token) {
-  if (!token || !token.click || held) return;
+  if (!token || !token.click || held || isProperNoun(token)) return;
   event.preventDefault?.();
   event.stopPropagation?.();
   document.querySelectorAll(".w.tap").forEach((node) => node.classList.remove("tap"));
   event.currentTarget?.classList?.add("tap");
   const info = lookup(token);
-  const proper = !token.sentenceStart && /^[A-Z]/.test(token.t) && info.translation;
   const frequent = FREQ.has(info.lemma);
-  const known = state.words[info.lemma];
-  if (state.settings.autoSave && info.translation && !proper && !frequent) {
+  if (state.settings.autoSave && info.translation && !frequent) {
     saveWord(state, { lemma: info.lemma, surface: token.t, articleId: article.id, sentenceId: sentence.id, sentenceText: sentence.text });
     persist();
   }
-  pop = { article, sentence, token, info, proper, frequent };
+  pop = { article, sentence, token, info, frequent, more: false };
   paintPop();
 }
 
@@ -292,31 +309,38 @@ function lookup(token) {
   return info;
 }
 
-function paintPop() {
+function paintPop(animate = true) {
   document.querySelector(".popover")?.remove();
   if (!pop) return;
   const { info, token, article } = pop;
   const saved = Boolean(state.words[info.lemma]);
-  const senses = sensesOf(info.translation);
+  const ordered = orderSenses(info.translation, token.pos === "n" || token.pos === "v" ? token.pos : "");
   const known = state.words[info.lemma];
   const seen = known && known.firstArticleId !== article.id;
-  const node = h("div", { class: "popover", role: "dialog", "aria-modal": "false" }, [
+  const voices = pronunciationAvailability();
+  const pills = [];
+  if (!voices.loaded || voices.us) pills.push(h("button", { type: "button", class: "pillbtn", onClick: () => speak(info.lemma || token.t, "en-US") }, [icon("volume-2", 16), "美"]));
+  if (voices.gb) pills.push(h("button", { type: "button", class: "pillbtn", onClick: () => speak(info.lemma || token.t, "en-GB") }, [icon("volume-2", 16), "英"]));
+  const senses = [];
+  if (!info.translation) senses.push(h("p", {}, "未收录"));
+  else {
+    senses.push(h("div", { class: "sense" }, [h("b", {}, ordered.primary.pos || ""), ordered.primary.zh]));
+    if (pop.more) senses.push(...ordered.rest.map((sense) => h("div", { class: "sense answer" }, [h("b", {}, sense.pos || ""), sense.zh])));
+    else if (ordered.rest.length) senses.push(h("button", { type: "button", class: "more", onClick: () => { pop.more = true; paintPop(false); } }, [icon("chevron-down", 16), "更多"]));
+  }
+  const node = h("div", { class: "popover" + (animate ? "" : " no-motion"), role: "dialog", "aria-modal": "false" }, [
     h("div", { class: "pop-title" }, [
       h("h3", {}, info.lemma || token.t),
       info.lemma && info.lemma !== token.t.toLowerCase() ? h("span", { class: "form" }, `${token.t.toLowerCase()} · ${info.rel === "p" ? "过去式" : info.rel === "s" ? "复数" : "变形"}`) : null,
       h("span", { style: "flex:1" }),
-      info.translation ? h("button", { type: "button", class: "iconbtn", "aria-label": saved ? "已保存，点按取消保存" : "保存到知识库", onClick: toggleSave }, saved ? icon("bookmark-check", 22) : icon("bookmark", 22)) : h("button", { class: "iconbtn", disabled: true, "aria-label": "未收录", type: "button" }, icon("bookmark", 22)),
-      h("button", { type: "button", class: "iconbtn", "aria-label": "关闭", onClick: closePop }, icon("x", 22)),
+      h("button", { type: "button", class: "iconbtn" + (saved ? " is-saved" : ""), "aria-label": saved ? "已保存，点按取消保存" : "保存到知识库", onClick: toggleSave }, saved ? icon("bookmark-check", 22) : icon("bookmark", 22)),
+      h("button", { type: "button", class: "iconbtn", "aria-label": "关闭", onClick: () => closePop(true) }, icon("x", 22)),
     ]),
     h("div", { class: "phon" }, info.phonetic ? ipa(info.phonetic) : ""),
-    h("div", { class: "pills" }, [
-      h("button", { type: "button", class: "pillbtn", onClick: () => speak(info.lemma || token.t, "en-US") }, [icon("volume-2", 16), "美"]),
-      h("button", { type: "button", class: "pillbtn", onClick: () => speak(info.lemma || token.t, "en-GB") }, [icon("volume-2", 16), "英"]),
-    ]),
-    seen ? h("button", { class: "badge-learned", type: "button", onClick: () => go("/kb/word/" + info.lemma) }, [icon("history", 16), `之前学过 · ${formatMonthDay(known.savedAt.slice(0, 10))} · ${known.lookupCount} 次`]) : null,
-    ...(info.translation ? senses.slice(0, 3).map((sense) => h("div", { class: "sense" }, [h("b", {}, sense.pos || ""), sense.zh])) : [h("p", {}, "未收录")]),
+    pills.length ? h("div", { class: "pills" }, pills) : null,
+    seen ? h("button", { class: "badge-learned", type: "button", onClick: () => go("/kb/word/" + info.lemma) }, [icon("history", 16), `之前学过 · ${formatMonthDay(studyDate(new Date(known.savedAt)))} · ${known.lookupCount} 次`]) : null,
+    ...senses,
   ]);
-  if (saved) node.querySelector(".iconbtn svg")?.setAttribute("stroke", "currentColor");
   document.body.append(node);
   const word = document.querySelector(".w.tap");
   if (word) {
@@ -334,7 +358,15 @@ function toggleSave() {
   paintPop();
 }
 
-function closePop() { pop = null; document.querySelector(".popover")?.remove(); document.querySelectorAll(".w.tap").forEach((node) => node.classList.remove("tap")); }
+function closePop(animate = false) {
+  pop = null;
+  document.querySelectorAll(".w.tap").forEach((node) => node.classList.remove("tap"));
+  const node = document.querySelector(".popover");
+  if (!node) return;
+  if (!animate) { node.remove(); return; }
+  node.classList.add("is-closing");
+  setTimeout(() => node.remove(), motionMs());
+}
 
 function openSentence(article, sentence, line, x, y) {
   closePop();
@@ -363,23 +395,27 @@ function openGrammar() {
   paintSheet();
 }
 
-function paintSheet() {
+function paintSheet({ animate = true } = {}) {
   document.querySelector(".scrim")?.remove();
   document.querySelector(".sheet")?.remove();
   if (!sheet) return;
   if (sheet.kind === "grammar") {
     const analysis = analyzeSentence(sheet.sentence);
     const point = analysis.points?.[0];
+    const existed = point ? state.grammar[point.id] : null;
     if (point) saveGrammarPoint(state, { pointId: point.id, articleId: sheet.article.id, sentenceId: sheet.sentence.id, sentenceText: sheet.sentence.text });
+    else rememberSentence(sheet);
     persist();
     const saved = point && state.grammar[point.id];
-    document.body.append(h("div", { class: "scrim", onClick: closeSheet }));
-    document.body.append(h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, [
+    const seen = saved && existed && existed.firstArticleId !== sheet.article.id;
+    const quiet = animate ? "" : " no-motion";
+    document.body.append(h("div", { class: "scrim" + quiet, onClick: () => closeSheet(true) }));
+    document.body.append(h("div", { class: "sheet" + quiet, role: "dialog", "aria-modal": "true" }, [
       h("div", { class: "handle" }),
-      h("div", { class: "sheet-h" }, [h("span", {}, [icon("circle-help", 20), " 语法"]), h("button", { type: "button", class: "iconbtn", "aria-label": "关闭", onClick: closeSheet }, icon("x", 22))]),
+      h("div", { class: "sheet-h" }, [h("span", {}, [icon("circle-help", 20), " 语法"]), h("button", { type: "button", class: "iconbtn", "aria-label": "关闭", onClick: () => closeSheet(true) }, icon("x", 22))]),
       h("p", { class: "quote", lang: "en" }, highlight(sheet.sentence.text, analysis.highlight)),
       h("div", { class: "cap t3" }, "结构"),
-      h("div", { class: "blocks" }, analysis.parts.map((part) => h("div", { class: "block" + (part.key ? " key" : "") }, [part.text, h("small", {}, part.role)]))),
+      analysis.parts?.length ? h("div", { class: "blocks" }, analysis.parts.map((part) => h("div", { class: "block" + (part.key ? " key" : "") }, [part.text, h("small", {}, part.role)]))) : h("p", { class: "t2" }, "暂无讲解"),
       analysis.translation ? h("p", { class: "zh" }, analysis.translation) : null,
       h("div", { class: "rule" }),
       point ? h("div", { class: "gcard" }, [
@@ -390,11 +426,25 @@ function paintSheet() {
         h("p", { class: "ex", lang: "en" }, point.examples[0]),
       ]) : h("p", { class: "t2" }, "未识别到语法点"),
       h("div", { class: "sheet-foot" }, [
-        saved ? h("span", { class: "badge-learned" }, [icon("history", 16), `之前学过 · ${saved.markCount} 次`]) : h("span"),
-        h("button", { type: "button", class: "saved", onClick: () => { if (point) { delete state.grammar[point.id]; persist(); paintSheet(); } } }, [icon("bookmark-check", 18), "已保存"]),
+        seen ? h("span", { class: "badge-learned" }, [icon("history", 16), `之前学过 · ${formatMonthDay(studyDate(new Date(saved.savedAt)))} · ${saved.markCount} 次`]) : h("span"),
+        h("button", { type: "button", class: "saved", onClick: () => { if (point) { delete state.grammar[point.id]; persist(); paintSheet({ animate: false }); } } }, [icon("bookmark-check", 18), "已保存"]),
       ]),
     ]));
   }
+}
+
+function rememberSentence(sheetState) {
+  const key = "sentence:" + sheetState.sentence.id;
+  if (state.grammar[key]) return;
+  const now = new Date().toISOString();
+  state.grammar[key] = {
+    pointId: null,
+    savedAt: now,
+    firstArticleId: sheetState.article.id,
+    markCount: 1,
+    sentenceOnly: true,
+    sources: [{ articleId: sheetState.article.id, sentenceId: sheetState.sentence.id, sentenceText: sheetState.sentence.text, createdAt: now }],
+  };
 }
 
 function highlight(text, piece) {
@@ -404,7 +454,16 @@ function highlight(text, piece) {
   return h("span", {}, [text.slice(0, at), h("mark", {}, text.slice(at, at + piece.length)), text.slice(at + piece.length)]);
 }
 
-function closeSheet() { sheet = null; paintSheet(); document.querySelectorAll(".sentence.picked").forEach((node) => node.classList.remove("picked")); }
+function closeSheet(animate = false) {
+  sheet = null;
+  document.querySelectorAll(".sentence.picked").forEach((node) => node.classList.remove("picked"));
+  const scrim = document.querySelector(".scrim");
+  const panel = document.querySelector(".sheet");
+  if (!animate || !panel) { scrim?.remove(); panel?.remove(); return; }
+  scrim?.classList.add("is-closing");
+  panel.classList.add("is-closing");
+  setTimeout(() => { scrim?.remove(); panel.remove(); }, motionMs());
+}
 
 function openType(event) {
   document.querySelector(".popset")?.remove();
@@ -449,7 +508,7 @@ function renderKb() {
   kbTab = tab === "grammar" ? "grammar" : "words";
   const query = search.trim().toLowerCase();
   const dict = dictionary();
-  let rows = kbTab === "words" ? Object.values(state.words) : Object.values(state.grammar);
+  let rows = kbTab === "words" ? Object.values(state.words) : Object.values(state.grammar).filter((item) => item.pointId);
   if (query) {
     rows = rows.filter((item) => {
       const key = item.lemma || item.pointId || "";
@@ -472,7 +531,7 @@ function renderKb() {
     ]),
     h("div", { class: "seg" }, [
       h("button", { type: "button", class: kbTab === "words" ? "is-on" : "", onClick: () => { kbTab = "words"; go("/kb?tab=words"); } }, `词 ${Object.keys(state.words).length}`),
-      h("button", { type: "button", class: kbTab === "grammar" ? "is-on" : "", onClick: () => { kbTab = "grammar"; go("/kb?tab=grammar"); } }, `语法 ${Object.keys(state.grammar).length}`),
+      h("button", { type: "button", class: kbTab === "grammar" ? "is-on" : "", onClick: () => { kbTab = "grammar"; go("/kb?tab=grammar"); } }, `语法 ${Object.values(state.grammar).filter((item) => item.pointId).length}`),
     ]),
     rows.length ? [...groups.entries()].map(([label, list]) => h("section", {}, [
       h("div", { class: "group" }, label),
@@ -500,14 +559,10 @@ function grammarRow(item) {
 
 function groupByTime(items) {
   const today = studyDate();
-  const yest = addDays(today, -1);
-  const groups = new Map([["今天", []], ["昨天", []], ["本周", []], ["更早", []]]);
-  for (const item of items) {
-    const day = (item.savedAt || "").slice(0, 10);
-    const key = day === today ? "今天" : day === yest ? "昨天" : "更早";
-    groups.get(key).push(item);
-  }
-  for (const [key, list] of groups) if (!list.length) groups.delete(key);
+  const order = ["今天", "昨天", "本周", "更早"];
+  const groups = new Map(order.map((key) => [key, []]));
+  for (const item of items) groups.get(groupKey(item.savedAt, today)).push(item);
+  for (const key of order) if (!groups.get(key).length) groups.delete(key);
   return groups;
 }
 
@@ -529,19 +584,38 @@ function renderWord(lemma) {
 
 function renderReviewHome() {
   const due = dueItems(state);
+  const days = upcomingCounts(state);
+  const peak = Math.max(1, ...days.map((day) => day.count));
   const page = h("div", { class: "center narrow" }, [
     due.length ? h("div", { class: "big num" }, String(due.length)) : icon("check", 48),
     h("div", { class: "cap t3" }, due.length ? "待复习" : "没有待复习项"),
-    due.length ? primary("开始", () => { session = { queue: due.slice(0, state.settings.sessionCap), index: 0, show: false, stats: { remember: 0, vague: 0, forgot: 0 }, again: [] }; go("/review/session"); }) : null,
-    h("div", { class: "bars" }, [1, 2, 3, 4, 5, 6, 7].map((day) => h("span", {}, [h("i", { class: day === isoWeekday() ? "today" : "", style: `height:${8 + (day % 3) * 10}px` })]))),
-    h("button", { class: "textbtn", type: "button" }, [icon("sliders-horizontal", 18), `每次 ${state.settings.sessionCap} 项`]),
+    due.length ? primary("开始", () => { session = { queue: due.slice(0, state.settings.sessionCap), index: 0, show: false, stats: { remember: 0, vague: 0, forgot: 0 }, again: [] }; go("/review/session"); }, { start: true }) : null,
+    h("div", { class: "bars" }, days.map((day, index) => {
+      const height = day.count === 0 ? 4 : Math.max(8, Math.round((day.count / peak) * 64));
+      const [year, month, date] = day.date.split("-");
+      void year;
+      const label = weekdayFromIso(day.date);
+      return h("span", { "aria-label": `${label} ${day.count} 项` }, [
+        h("i", { class: index === 0 ? "today" : "", style: `height:${height}px` }),
+        h("b", {}, `${Number(month)}/${Number(date)}`),
+      ]);
+    })),
+    h("button", { class: "textbtn", type: "button", onClick: cycleCap }, [icon("sliders-horizontal", 18), `每次 ${state.settings.sessionCap} 项`]),
   ]);
   return shell(page, { narrow: true });
 }
 
-function isoWeekday(date = new Date()) {
-  const day = date.getDay();
-  return day === 0 ? 7 : day;
+function cycleCap() {
+  const caps = [10, 20, 30];
+  const index = caps.indexOf(state.settings.sessionCap);
+  state.settings.sessionCap = caps[(index + 1) % caps.length];
+  persist();
+  draw();
+}
+
+function weekdayFromIso(isoDate) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return "周" + "日一二三四五六"[new Date(year, month - 1, day).getDay()];
 }
 
 function renderSession() {
@@ -552,49 +626,83 @@ function renderSession() {
   const point = POINTS[entry.key];
   const source = entry.item.sources?.[0];
   const stage = entry.item.stage || 0;
-  const card = h("div", { class: "rcard", lang: entry.type === "word" ? "en" : "zh-CN" }, entry.type === "word" ? [
-    h("div", { style: "display:flex;justify-content:space-between" }, [h("h2", {}, entry.key), h("button", { type: "button", class: "iconbtn", "aria-label": "播放发音", onClick: () => speak(entry.key, "en-US") }, icon("volume-2", 22))]),
+  const quiet = session.reveal ? " no-enter" : "";
+  session.reveal = false;
+  const cited = source ? byId[source.articleId] : null;
+  const when = source?.createdAt ? formatMonthDay(studyDate(new Date(source.createdAt))) : "";
+  const card = h("div", { class: "rcard" + quiet, lang: entry.type === "word" ? "en" : "zh-CN" }, entry.type === "word" ? [
+    h("div", { style: "display:flex;justify-content:space-between" }, [h("h2", {}, entry.key), h("button", { type: "button", class: "iconbtn", "aria-label": "播放发音", onClick: () => speak(entry.key, state.settings.pronunciation === "uk" ? "en-GB" : "en-US") }, icon("volume-2", 22))]),
     h("div", { class: "phon" }, ipa(dict?.[0] || "")),
     session.show ? h("div", { class: "answer" }, [
       h("div", {}, sensesOf(dict?.[1] || "")[0] ? `${sensesOf(dict[1])[0].pos} ${sensesOf(dict[1])[0].zh}` : ""),
-      source ? h("p", { class: "src" }, source.sentenceText) : null,
-      h("div", { class: "cap t3" }, `当前间隔 ${[1, 3, 7, 14, 30][stage] || 1} 天`),
+      source ? h("p", { class: "src", lang: "en" }, markWord(source.sentenceText, source.surface || entry.key)) : null,
+      cited ? h("p", { class: "cite cap t3" }, `《${cited.title}》· ${when}`) : null,
+      h("div", { class: "stage-row" }, [stageDots(stage), h("span", { class: "cap t3" }, `当前间隔 ${INTERVALS[Math.min(stage, 4)] || 1} 天`)]),
     ]) : null,
   ] : [
     h("p", { class: "quote" }, source?.sentenceText || point?.name_zh),
     session.show ? h("div", { class: "answer" }, [h("h3", {}, point?.name_zh), h("p", { class: "pat" }, point?.pattern), h("p", {}, point?.explanation_zh)]) : null,
   ]);
-  const page = h("div", {}, [
+  if (state.settings.autoPlay && entry.type === "word" && !session.played) {
+    session.played = true;
+    setTimeout(() => speak(entry.key, "en-US"), 0);
+  }
+  const page = h("div", { class: "session" }, [
     h("header", { class: "reader-top" }, [
       h("button", { type: "button", class: "iconbtn", "aria-label": "退出复习", onClick: () => { session = null; go("/review"); } }, icon("x", 22)),
       h("div", { class: "bar", style: "width:40%" }, h("span", { style: `transform:scaleX(${session.index / session.queue.length})` })),
       h("span", { class: "cap t3 num" }, `${session.index + 1} / ${session.queue.length}`),
     ]),
     card,
-    session.show ? h("div", { class: "ops" }, [
+    h("div", { class: "ops-bar" }, session.show ? h("div", { class: "ops" }, [
       gradeButton("forgot", "x", "忘了", "1 天"),
-      gradeButton("vague", "minus", "模糊", `${[1, 3, 7, 14, 30][stage] || 1} 天`),
+      gradeButton("vague", "minus", "模糊", `${INTERVALS[Math.min(stage, 4)]} 天`),
       gradeButton("remember", "check", "记得", nextInterval(stage, "remember") ? `${nextInterval(stage, "remember")} 天` : "掌握", true),
-    ]) : h("button", { class: "showans", type: "button", "data-action": "show", onClick: () => { session.show = true; draw(); } }, [icon("eye", 20), "显示答案"]),
+    ]) : h("button", { class: "showans", type: "button", "data-action": "show", onClick: () => { session.show = true; session.reveal = true; draw(); } }, [icon("eye", 20), "显示答案"])),
   ]);
-  return shell(page, { tabs: false, bare: true });
+  return shell(page, { tabs: false, bare: true, fill: true });
+}
+
+function stageDots(stage) {
+  const reached = Math.max(0, Math.min(5, stage || 0));
+  return h("span", { class: "stages", "aria-label": `第 ${reached} 阶段，共 5 阶段` }, [0, 1, 2, 3, 4].map((index) => h("i", { class: index < reached ? "on" : "" })));
+}
+
+function markWord(text, word) {
+  if (!text || !word) return text || "";
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = String(text).match(new RegExp(`(^|[^A-Za-z])(${escaped})(?=[^A-Za-z]|$)`, "i"));
+  if (!match) return text;
+  const at = match.index + match[1].length;
+  return h("span", {}, [text.slice(0, at), h("mark", {}, text.slice(at, at + match[2].length)), text.slice(at + match[2].length)]);
 }
 
 function gradeButton(result, name, label, hint, accent) {
-  return h("button", { type: "button", class: accent ? "remember" : "", "data-result": result, onClick: () => answer(result) }, [icon(name, 20), label, h("small", {}, hint)]);
+  return h("div", {}, [
+    h("button", { type: "button", class: accent ? "remember" : "", "data-result": result, onClick: () => answer(result) }, [icon(name, 20), label]),
+    h("small", {}, hint),
+  ]);
 }
 
 function answer(result) {
+  if (!session || answering) return;
+  answering = true;
   const entry = session.queue[session.index];
-  if (!entry.replay) {
-    gradeItem(state, entry, result);
-    session.stats[result] += 1;
-    persist();
-    if (result === "forgot") session.queue.push({ ...entry, replay: true });
-  }
-  session.index += 1;
-  session.show = false;
-  draw();
+  const card = document.querySelector(".rcard");
+  card?.classList.add("is-leaving");
+  setTimeout(() => {
+    if (!entry.replay) {
+      gradeItem(state, entry, result);
+      session.stats[result] += 1;
+      persist();
+      if (result === "forgot") session.queue.push({ ...entry, replay: true });
+    }
+    session.index += 1;
+    session.show = false;
+    session.played = false;
+    answering = false;
+    draw();
+  }, 200);
 }
 
 function renderSessionEnd() {
@@ -611,10 +719,10 @@ function renderSchedule() {
   const push = nextPush(state.schedule);
   const schedule = state.schedule;
   const page = h("div", {}, [
-    h("header", { class: "reader-top" }, [
+    h("header", { class: "reader-top simple" }, [
       h("button", { type: "button", class: "iconbtn", "aria-label": "返回", onClick: () => go("/me") }, icon("chevron-left", 24)),
       h("div", { style: "text-align:center;font-weight:600" }, "推送设置"),
-      icon("check", 20),
+      h("span", { class: "save-ind", role: "status", "aria-label": "已保存" }, icon("check", 20)),
     ]),
     h("div", { class: "summary" }, [
       icon("calendar", 24),
@@ -638,8 +746,8 @@ function renderSchedule() {
     ])]),
     h("div", { class: "section" }, "渠道"),
     h("div", { class: "setrow" }, [icon("mail", 22), h("div", {}, ["邮件", h("div", { class: "cap t3" }, state.profileEmail || "未登录")]), switchBtn(schedule.channels.includes("email"), () => toggleChannel("email"))]),
-    h("div", { class: "setrow" }, [icon("bell", 22), h("div", {}, ["浏览器通知", h("div", { class: "cap t3" }, "即将支持")]), h("button", { class: "switch", disabled: true, "aria-disabled": "true", type: "button" }, h("i"))]),
-    h("div", { class: "setrow" }, [icon("pause", 22), "暂停推送", switchBtn(schedule.paused, () => setSchedule({ paused: !schedule.paused }))]),
+    h("div", { class: "setrow is-muted" }, [icon("bell", 22), h("div", {}, ["浏览器通知", h("div", { class: "cap" }, "即将支持")]), h("button", { class: "switch", disabled: true, "aria-disabled": "true", type: "button" }, h("i"))]),
+    h("div", { class: "setrow split" }, [icon("pause", 22), "暂停推送", switchBtn(schedule.paused, () => setSchedule({ paused: !schedule.paused }))]),
     h("p", { class: "cap t3" }, "时区：北京时间（UTC+8）"),
   ]);
   return shell(page, { tabs: false, bare: true });
@@ -671,10 +779,10 @@ function switchBtn(on, onClick) {
 
 function renderMe() {
   const dueWords = Object.keys(state.words).length;
-  const grammar = Object.keys(state.grammar).length;
+  const grammar = Object.values(state.grammar).filter((item) => item.pointId).length;
   const read = Object.values(state.progress).filter((item) => item.max >= 0.95).length;
   const letter = (state.profileEmail || "?").slice(0, 1).toUpperCase();
-  const push = nextPush(state.schedule);
+  const sizes = [17, 19, 21, 23];
   const page = h("div", {}, [
     h("div", { class: "account" }, [
       h("div", { class: "avatar" }, letter),
@@ -686,18 +794,116 @@ function renderMe() {
       h("div", {}, [h("b", { class: "num" }, String(read)), h("span", { class: "cap t3" }, "已读")]),
     ]),
     h("div", { class: "group-label" }, "学习"),
-    h("button", { class: "setrow", type: "button", onClick: () => go("/me/schedule") }, [icon("calendar-clock", 22), "推送设置", h("span", { class: "cap t3", style: "margin-left:auto" }, push ? push.label : "")]),
+    h("button", { class: "setrow", type: "button", onClick: () => go("/me/schedule") }, [icon("calendar-clock", 22), "推送设置", h("span", { class: "cap t3", style: "margin-left:auto" }, scheduleSummary(state.schedule))]),
     h("div", { class: "setrow" }, [icon("signal", 22), "等级", h("span", { class: "cap t3", style: "margin-left:auto" }, state.draftLevel)]),
     h("div", { class: "setrow" }, [icon("tags", 22), "兴趣主题", h("span", { class: "cap t3", style: "margin-left:auto" }, (state.profileTopics || []).join("、"))]),
     h("div", { class: "group-label" }, "阅读"),
+    h("div", { class: "setrow" }, ["字号", h("span", { class: "stepper" }, [
+      h("button", { type: "button", "aria-label": "减小字号", disabled: state.settings.fontSize <= 17, onClick: () => stepSize(-1, sizes) }, "A−"),
+      h("b", { class: "num" }, String(state.settings.fontSize)),
+      h("button", { type: "button", "aria-label": "增大字号", disabled: state.settings.fontSize >= 23, onClick: () => stepSize(1, sizes) }, "A+"),
+    ])]),
+    h("div", { class: "setrow" }, ["主题", h("span", { class: "choice-inline" }, [
+      ["system", "跟随系统"],
+      ["light", "浅色"],
+      ["dark", "深色"],
+    ].map(([id, label]) => h("button", { type: "button", class: state.settings.theme === id ? "is-on" : "", "aria-label": label, onClick: () => { state.settings.theme = id; persist(); applyTheme(); draw(); } }, label)))]),
     h("div", { class: "setrow" }, ["显示已学标记", switchBtn(state.settings.showMarks, () => { state.settings.showMarks = !state.settings.showMarks; persist(); draw(); })]),
     h("div", { class: "setrow" }, ["查词自动保存", switchBtn(state.settings.autoSave, () => { state.settings.autoSave = !state.settings.autoSave; persist(); draw(); })]),
+    h("div", { class: "setrow" }, ["发音默认", h("span", { class: "choice-inline" }, [
+      ["us", "美"],
+      ["uk", "英"],
+    ].map(([id, label]) => h("button", { type: "button", class: state.settings.pronunciation === id ? "is-on" : "", onClick: () => { state.settings.pronunciation = id; persist(); draw(); } }, label)))]),
     h("div", { class: "group-label" }, "复习"),
+    h("div", { class: "setrow" }, ["每次上限", h("span", { class: "choice-inline" }, [10, 20, 30].map((cap) => h("button", { type: "button", class: state.settings.sessionCap === cap ? "is-on" : "", onClick: () => { state.settings.sessionCap = cap; persist(); draw(); } }, String(cap))))]),
     h("div", { class: "setrow" }, ["自动播放发音", switchBtn(state.settings.autoPlay, () => { state.settings.autoPlay = !state.settings.autoPlay; persist(); draw(); })]),
+    h("div", { class: "group-label" }, "数据"),
+    h("button", { class: "setrow", type: "button", onClick: exportLibrary }, [icon("download", 22), "导出知识库"]),
     h("div", { class: "group-label" }, "账号"),
     h("button", { class: "setrow", type: "button", onClick: () => { state = freshState(); persist(); go("/welcome"); } }, [icon("log-out", 22), "退出登录"]),
+    h("button", { class: "setrow danger", type: "button", onClick: () => { deleteOpen = true; deleteCode = ""; deleteError = ""; draw(); } }, [icon("trash-2", 22), "删除账号"]),
+    h("div", { class: "group-label" }, "关于"),
+    h("div", { class: "setrow" }, ["版本", h("span", { class: "cap t3", style: "margin-left:auto" }, "0.1.0")]),
+    h("button", { class: "setrow", type: "button", onClick: () => go("/me/privacy") }, ["隐私政策", icon("chevron-right", 18)]),
+    deleteOpen ? deleteSheet() : null,
   ]);
   return shell(page);
+}
+
+function stepSize(direction, sizes) {
+  const index = Math.max(0, sizes.indexOf(state.settings.fontSize));
+  const next = sizes[index + direction];
+  if (!next) return;
+  state.settings.fontSize = next;
+  persist();
+  draw();
+}
+
+function exportLibrary() {
+  const words = Object.values(state.words);
+  const payload = { words: state.words, grammar: state.grammar, exportedAt: new Date().toISOString() };
+  downloadFile("deepstudy.json", JSON.stringify(payload, null, 2), "application/json");
+  const lines = ["lemma,savedAt,stage,dueOn,gloss"];
+  const dict = dictionary();
+  for (const item of words) {
+    const gloss = (dict?.e?.[item.lemma]?.[1] || "").replaceAll(",", "、");
+    lines.push([item.lemma, item.savedAt, item.stage, item.dueOn || "", gloss].map(csvCell).join(","));
+  }
+  downloadFile("deepstudy.csv", lines.join("\n"), "text/csv");
+}
+
+function csvCell(value) {
+  const text = String(value ?? "");
+  return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+function downloadFile(name, text, type) {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function deleteSheet() {
+  return h("div", {}, [
+    h("div", { class: "scrim", onClick: () => { deleteOpen = false; draw(); } }),
+    h("div", { class: "sheet", role: "dialog", "aria-modal": "true" }, [
+      h("div", { class: "handle" }),
+      h("h2", {}, "删除账号"),
+      h("p", { class: "t2" }, "输入邮箱验证码后，本机的学习数据会被清除。"),
+      h("input", { class: "field", inputmode: "numeric", maxlength: "6", "aria-label": "验证码", value: deleteCode, onInput: (event) => { deleteCode = event.target.value; } }),
+      deleteError ? h("p", { class: "err" }, deleteError) : null,
+      h("div", { class: "sheet-foot" }, [
+        h("button", { type: "button", class: "ghost", onClick: () => { deleteOpen = false; draw(); } }, "取消"),
+        h("button", { type: "button", class: "danger", onClick: confirmDelete }, "删除"),
+      ]),
+    ]),
+  ]);
+}
+
+function confirmDelete() {
+  if (deleteCode.trim() !== DEMO_CODE) { deleteError = "验证码不正确"; draw(); return; }
+  deleteOpen = false;
+  state = freshState();
+  persist();
+  go("/welcome");
+}
+
+function renderPrivacy() {
+  const page = h("div", {}, [
+    h("header", { class: "reader-top simple" }, [
+      h("button", { type: "button", class: "iconbtn", "aria-label": "返回", onClick: () => go("/me") }, icon("chevron-left", 24)),
+      h("div", { style: "text-align:center;font-weight:600" }, "隐私政策"),
+      h("span"),
+    ]),
+    h("p", {}, "DeepStudy 演示版把等级、推送选择、生词、语法和复习进度存在这台浏览器里，不会上传到服务器。"),
+    h("p", {}, "导出知识库会把词条和语法下载为 JSON 与 CSV。删除账号会清除本机数据，不能恢复。"),
+    h("p", { class: "t2" }, "文章摘自 Simple English Wikipedia，采用 CC BY-SA 4.0。正文页脚有来源、许可和原文链接。"),
+  ]);
+  return shell(page, { tabs: false, bare: true });
 }
 
 function renderWelcome() {
@@ -783,7 +989,9 @@ function finishWelcome() {
 
 function draw() {
   applyTheme();
-  closePop();
+  closePop(false);
+  if (!sheet) closeSheet(false);
+  if (!toolbar) document.querySelector(".toolbar")?.remove();
   if (!state.onboarded && location.pathname !== "/welcome") {
     history.replaceState({}, "", "/welcome");
   }
@@ -799,6 +1007,7 @@ function draw() {
   else if (parts[0] === "review" && parts[1] === "session") view = renderSession();
   else if (parts[0] === "review") view = renderReviewHome();
   else if (parts[0] === "me" && parts[1] === "schedule") view = renderSchedule();
+  else if (parts[0] === "me" && parts[1] === "privacy") view = renderPrivacy();
   else if (parts[0] === "me") view = renderMe();
   else view = renderToday();
   app.replaceChildren(view);
@@ -807,8 +1016,19 @@ function draw() {
 
 window.addEventListener("popstate", draw);
 
-export function start() {
-  if (location.pathname === "/" ) history.replaceState({}, "", state.onboarded ? "/today" : "/welcome");
+export async function start() {
+  if (location.pathname === "/") history.replaceState({}, "", state.onboarded ? "/today" : "/welcome");
+  const fonts = document.fonts;
+  if (fonts?.load) {
+    await Promise.race([
+      Promise.all([
+        fonts.load('400 19px "Source Serif 4"'),
+        fonts.load('600 28px "Source Serif 4"'),
+      ]),
+      new Promise((resolve) => setTimeout(resolve, 1500)),
+    ]);
+  }
+  if (window.speechSynthesis) window.speechSynthesis.addEventListener("voiceschanged", () => { if (pop) paintPop(false); });
   draw();
 }
 

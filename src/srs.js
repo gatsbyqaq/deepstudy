@@ -20,6 +20,23 @@ export function addDays(isoDate, days) {
   return iso(date);
 }
 
+export function groupKey(savedAt, today = studyDate()) {
+  if (!savedAt) return "更早";
+  const day = studyDate(new Date(savedAt));
+  if (day === today) return "今天";
+  if (day === addDays(today, -1)) return "昨天";
+  const start = mondayOf(today);
+  if (day >= start && day < today) return "本周";
+  return "更早";
+}
+
+function mondayOf(isoDate) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+  return iso(date);
+}
+
 export function formatMonthDay(isoDate) {
   if (!isoDate) return "";
   const [, m, d] = isoDate.split("-");

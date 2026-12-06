@@ -1,3 +1,4 @@
+import { isProperNoun } from "./lemma.js";
 import { addDays, applyResult, regressOnLookup, studyDate } from "./srs.js";
 import freq from "./data/freq300.json" with { type: "json" };
 
@@ -94,6 +95,14 @@ export function nextPush(schedule, now = new Date()) {
   return null;
 }
 
+export function scheduleSummary(schedule) {
+  if (!schedule || schedule.paused) return "已暂停";
+  const time = schedule.timeLocal || "08:00";
+  if (schedule.mode === "daily") return `每天 ${time}`;
+  const names = [...(schedule.weekdays || [])].sort((a, b) => a - b).map(weekdayName);
+  return `${names.join("、")} ${time}`;
+}
+
 export function weekCount(schedule) {
   const days = schedule.mode === "daily" ? 7 : schedule.weekdays.length;
   return days * schedule.perPush;
@@ -106,7 +115,7 @@ export function isDue(item, today = studyDate()) {
 export function dueItems(state, today = studyDate()) {
   const words = Object.values(state.words).filter((item) => isDue(item, today)).map((item) => ({ type: "word", key: item.lemma, item }));
   const grammar = Object.values(state.grammar).filter((item) => isDue(item, today) && item.pointId).map((item) => ({ type: "grammar", key: item.pointId, item }));
-  const all = [...words, ...grammar].sort((a, b) => (a.item.dueOn < b.item.dueOn ? -1 : 1));
+  const all = [...words, ...grammar].sort((a, b) => (a.item.dueOn < b.item.dueOn ? -1 : a.item.dueOn > b.item.dueOn ? 1 : 0));
   const cap = Math.floor(state.settings.sessionCap * 0.3);
   let grammarUsed = 0;
   return all.filter((entry) => {
@@ -114,6 +123,14 @@ export function dueItems(state, today = studyDate()) {
     if (grammarUsed >= cap) return false;
     grammarUsed += 1;
     return true;
+  });
+}
+
+export function upcomingCounts(state, today = studyDate()) {
+  const items = [...Object.values(state.words), ...Object.values(state.grammar)].filter((item) => item && item.status !== "mastered" && item.dueOn && !item.deletedAt);
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = addDays(today, index);
+    return { date, count: items.filter((item) => item.dueOn === date).length };
   });
 }
 
@@ -226,17 +243,18 @@ export function seedDemo(articles) {
   for (const paragraph of article.paragraphs) {
     for (const sentence of paragraph.sentences) {
       for (const token of sentence.tokens) {
-        if (token.click && token.lemma && token.lemma.length > 3 && !FREQ.has(token.lemma) && !lemmas.includes(token.lemma)) lemmas.push(token.lemma);
+        if (token.click && !isProperNoun(token) && token.lemma && token.lemma.length > 3 && !FREQ.has(token.lemma) && !lemmas.includes(token.lemma)) lemmas.push(token.lemma);
       }
     }
   }
   const past = "2026-11-28T02:00:00.000Z";
   const today = studyDate();
+  const savedToday = new Date().toISOString();
   lemmas.slice(0, 6).forEach((lemma, index) => {
-    const sentence = article.paragraphs[0].sentences[0];
+    const sentence = sentenceForLemma(article, lemma);
     state.words[lemma] = {
       lemma,
-      savedAt: past,
+      savedAt: savedToday,
       firstArticleId: older.id,
       lookupCount: 3,
       lastLookupAt: past,
@@ -246,24 +264,33 @@ export function seedDemo(articles) {
       reps: 1,
       lapses: 0,
       lastResult: "remember",
-      sources: [{ articleId: older.id, sentenceId: sentence.id, sentenceText: sentence.text, surface: lemma, createdAt: past }],
+      sources: [{ articleId: article.id, sentenceId: sentence.id, sentenceText: sentence.text, surface: lemma, createdAt: savedToday }],
     };
   });
-  const sentence = article.paragraphs[0].sentences.find((item) => /has been|although|which|that/i.test(item.text)) || article.paragraphs[0].sentences[0];
-  state.grammar["present-perfect"] = {
-    pointId: "present-perfect",
+  const marked = article.paragraphs[0].sentences[1] || article.paragraphs[0].sentences[0];
+  state.grammar.relative = {
+    pointId: "relative",
     savedAt: past,
     firstArticleId: older.id,
-    markCount: 2,
+    markCount: 1,
     lastLookupAt: past,
     status: "learning",
     stage: 1,
     dueOn: today,
     reps: 1,
     lapses: 0,
-    sources: [{ articleId: older.id, sentenceId: sentence.id, sentenceText: sentence.text, createdAt: past }],
+    sources: [{ articleId: article.id, sentenceId: marked.id, sentenceText: marked.text, createdAt: past }],
   };
   return state;
+}
+
+function sentenceForLemma(article, lemma) {
+  for (const paragraph of article.paragraphs) {
+    for (const sentence of paragraph.sentences) {
+      if (sentence.tokens.some((token) => token.lemma === lemma && !isProperNoun(token))) return sentence;
+    }
+  }
+  return article.paragraphs[0].sentences[0];
 }
 
 export function wordHits(article, state) {

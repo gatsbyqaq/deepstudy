@@ -167,6 +167,16 @@ function clickable(text) {
   return true;
 }
 
+// Mid-sentence capitals (Queens, York, City) are proper names: no lookup, no lemma.
+export function isProperNoun(token) {
+  if (!token || token.pos === "punct" || token.pos === "gap" || token.pos === "poss") return false;
+  if (token.proper) return true;
+  if (token.sentenceStart) return false;
+  const text = String(token.t || "");
+  if (text === "I") return false;
+  return /^[A-Z]/.test(text);
+}
+
 export function tokenize(text, dict = {}) {
   const entries = dict.entries || dict.e || {};
   const lemmas = dict.lemmas || dict.l || {};
@@ -190,18 +200,21 @@ export function tokenize(text, dict = {}) {
     const parts = contractionParts(piece) || splitApostrophe(piece);
     parts.forEach((part, index) => {
       const lower = part.toLowerCase().replace(/’/g, "'");
-      const prev = [...tokens].reverse().find((token) => token.click);
+      const prev = [...tokens].reverse().find((token) => token.click || token.proper);
       let pos = "";
       if ((lower === "saw" || lower === "leaves") && prev && DET.has(prev.lemma)) pos = "n";
       else if (lower === "saw" || lower === "leaves") pos = "v";
+      const surface = index === 0 ? matchCase(piece, part) : part;
+      const proper = !sentenceStart && surface !== "I" && /^[A-Z]/.test(surface);
       const possessive = lower === "'s" && prev && !PRONOUNS.has(prev.lemma);
-      const lemma = lower === "n't" ? "not" : possessive ? "" : lemmatizeToken(part, { entries, lemmas, pos });
+      const lemma = possessive || proper ? "" : lower === "n't" ? "not" : lemmatizeToken(part, { entries, lemmas, pos });
       tokens.push({
-        t: index === 0 ? matchCase(piece, part) : part,
-        lemma: possessive ? "" : lemma,
+        t: surface,
+        lemma: possessive || proper ? (proper ? lower.replace(/'/g, "") : "") : lemma,
         pos: possessive ? "poss" : pos || "x",
         sp: false,
-        click: !possessive && clickable(part),
+        click: !proper && !possessive && clickable(part),
+        proper,
         sentenceStart,
       });
       sentenceStart = false;

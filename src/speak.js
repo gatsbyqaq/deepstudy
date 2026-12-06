@@ -13,6 +13,17 @@ function localEnglishVoice() {
   );
 }
 
+export function pronunciationAvailability() {
+  const voices = window.speechSynthesis?.getVoices?.() || [];
+  const langs = voices.map((voice) => (voice.lang || "").toLowerCase());
+  const english = langs.filter((lang) => lang.startsWith("en"));
+  return {
+    loaded: voices.length > 0,
+    us: english.length === 0 || english.some((lang) => lang === "en" || lang.startsWith("en-us")),
+    gb: english.some((lang) => lang.startsWith("en-gb")),
+  };
+}
+
 export function speak(text, lang = "en-US") {
   return new Promise((resolve) => {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
