@@ -1,0 +1,17 @@
+{
+  "name": "deepstudy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "articles": "python3 scripts/build_articles.py",
+    "dict": "python3 scripts/build_dict.py",
+    "test": "node scripts/test-lemma.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "vite": "^6.3.5"
+  }
+}
