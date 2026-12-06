@@ -1,0 +1,1811 @@
+{
+  "source": {
+    "name": "Simple English Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Sentence-bounded excerpts of 250–450 words. Adapted from Simple English Wikipedia by Wikipedia contributors."
+  },
+  "count": 150,
+  "items": [
+    {
+      "id": "2004-indian-ocean-earthquake-and-tsunami",
+      "title": "2004 Indian Ocean earthquake and tsunami",
+      "wordCount": 321,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"
+    },
+    {
+      "id": "2012-summer-olympics",
+      "title": "2012 Summer Olympics",
+      "wordCount": 279,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/2012_Summer_Olympics"
+    },
+    {
+      "id": "2052-a-global-forecast-for-the-next-forty-years",
+      "title": "2052: A Global Forecast for the Next Forty Years",
+      "wordCount": 438,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/2052:_A_Global_Forecast_for_the_Next_Forty_Years"
+    },
+    {
+      "id": "3d",
+      "title": "3D",
+      "wordCount": 268,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/3D"
+    },
+    {
+      "id": "a-brief-history-of-time",
+      "title": "A Brief History of Time",
+      "wordCount": 439,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/A_Brief_History_of_Time"
+    },
+    {
+      "id": "abnormal-psychology",
+      "title": "Abnormal psychology",
+      "wordCount": 449,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Abnormal_psychology"
+    },
+    {
+      "id": "abraham",
+      "title": "Abraham",
+      "wordCount": 438,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Abraham"
+    },
+    {
+      "id": "abstract-photography",
+      "title": "Abstract photography",
+      "wordCount": 431,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Abstract_photography"
+    },
+    {
+      "id": "acute-stress-disorder",
+      "title": "Acute stress disorder",
+      "wordCount": 282,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Acute_stress_disorder"
+    },
+    {
+      "id": "addiction",
+      "title": "Addiction",
+      "wordCount": 396,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Addiction"
+    },
+    {
+      "id": "afro",
+      "title": "Afro",
+      "wordCount": 321,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Afro"
+    },
+    {
+      "id": "aliteracy",
+      "title": "Aliteracy",
+      "wordCount": 414,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Aliteracy"
+    },
+    {
+      "id": "all-in-the-family",
+      "title": "All in the Family",
+      "wordCount": 449,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/All_in_the_Family"
+    },
+    {
+      "id": "allies-of-world-war-ii",
+      "title": "Allies of World War II",
+      "wordCount": 334,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Allies_of_World_War_II"
+    },
+    {
+      "id": "altarpiece",
+      "title": "Altarpiece",
+      "wordCount": 448,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Altarpiece"
+    },
+    {
+      "id": "american-football",
+      "title": "American football",
+      "wordCount": 442,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/American_football"
+    },
+    {
+      "id": "ancient-rome",
+      "title": "Ancient Rome",
+      "wordCount": 449,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Ancient_Rome"
+    },
+    {
+      "id": "anhedonia",
+      "title": "Anhedonia",
+      "wordCount": 279,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Anhedonia"
+    },
+    {
+      "id": "animal",
+      "title": "Animal",
+      "wordCount": 373,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Animal"
+    },
+    {
+      "id": "animal-crossing-wild-world",
+      "title": "Animal Crossing: Wild World",
+      "wordCount": 396,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Animal_Crossing:_Wild_World"
+    },
+    {
+      "id": "anno-domini",
+      "title": "Anno Domini",
+      "wordCount": 413,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Anno_Domini"
+    },
+    {
+      "id": "anti-nuclear-movement-in-california",
+      "title": "Anti-nuclear movement in California",
+      "wordCount": 445,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Anti-nuclear_movement_in_California"
+    },
+    {
+      "id": "antisemitism",
+      "title": "Antisemitism",
+      "wordCount": 436,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Antisemitism"
+    },
+    {
+      "id": "applied-behavior-analysis",
+      "title": "Applied behavior analysis",
+      "wordCount": 443,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Applied_behavior_analysis"
+    },
+    {
+      "id": "applied-science",
+      "title": "Applied science",
+      "wordCount": 431,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Applied_science"
+    },
+    {
+      "id": "art",
+      "title": "Art",
+      "wordCount": 442,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Art"
+    },
+    {
+      "id": "artificial-turf",
+      "title": "Artificial turf",
+      "wordCount": 259,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Artificial_turf"
+    },
+    {
+      "id": "atlantic-ocean",
+      "title": "Atlantic Ocean",
+      "wordCount": 433,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Atlantic_Ocean"
+    },
+    {
+      "id": "atlantic-slave-trade",
+      "title": "Atlantic slave trade",
+      "wordCount": 448,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Atlantic_slave_trade"
+    },
+    {
+      "id": "atomic-physics",
+      "title": "Atomic physics",
+      "wordCount": 448,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Atomic_physics"
+    },
+    {
+      "id": "autogenic-training",
+      "title": "Autogenic training",
+      "wordCount": 281,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Autogenic_training"
+    },
+    {
+      "id": "autosuggestion",
+      "title": "Autosuggestion",
+      "wordCount": 429,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Autosuggestion"
+    },
+    {
+      "id": "avoidant-personality-disorder",
+      "title": "Avoidant personality disorder",
+      "wordCount": 446,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Avoidant_personality_disorder"
+    },
+    {
+      "id": "azerbaijan-carpet-museum",
+      "title": "Azerbaijan Carpet Museum",
+      "wordCount": 365,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Azerbaijan_Carpet_Museum"
+    },
+    {
+      "id": "background-music",
+      "title": "Background music",
+      "wordCount": 440,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Background_music"
+    },
+    {
+      "id": "bank",
+      "title": "Bank",
+      "wordCount": 447,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Bank"
+    },
+    {
+      "id": "base-jumping",
+      "title": "BASE jumping",
+      "wordCount": 445,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/BASE_jumping"
+    },
+    {
+      "id": "beauty",
+      "title": "Beauty",
+      "wordCount": 266,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Beauty"
+    },
+    {
+      "id": "behavior",
+      "title": "Behavior",
+      "wordCount": 318,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Behavior"
+    },
+    {
+      "id": "bias",
+      "title": "Bias",
+      "wordCount": 372,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Bias"
+    },
+    {
+      "id": "big-business",
+      "title": "Big business",
+      "wordCount": 346,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Big_business"
+    },
+    {
+      "id": "blank-slate",
+      "title": "Blank slate",
+      "wordCount": 428,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Blank_slate"
+    },
+    {
+      "id": "box-office",
+      "title": "Box office",
+      "wordCount": 442,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Box_office"
+    },
+    {
+      "id": "bread",
+      "title": "Bread",
+      "wordCount": 422,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Bread"
+    },
+    {
+      "id": "british-museum",
+      "title": "British Museum",
+      "wordCount": 450,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/British_Museum"
+    },
+    {
+      "id": "bungee-jumping",
+      "title": "Bungee jumping",
+      "wordCount": 282,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Bungee_jumping"
+    },
+    {
+      "id": "bung-stray-dogs",
+      "title": "Bungō Stray Dogs",
+      "wordCount": 449,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Bung%C5%8D_Stray_Dogs"
+    },
+    {
+      "id": "business",
+      "title": "Business",
+      "wordCount": 288,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Business"
+    },
+    {
+      "id": "capital-city",
+      "title": "Capital city",
+      "wordCount": 443,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Capital_city"
+    },
+    {
+      "id": "caravan-travellers",
+      "title": "Caravan (travellers)",
+      "wordCount": 254,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Caravan_(travellers)"
+    },
+    {
+      "id": "carbon-diet",
+      "title": "Carbon diet",
+      "wordCount": 293,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Carbon_diet"
+    },
+    {
+      "id": "carnivorous-plant",
+      "title": "Carnivorous plant",
+      "wordCount": 441,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Carnivorous_plant"
+    },
+    {
+      "id": "cartoon",
+      "title": "Cartoon",
+      "wordCount": 438,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Cartoon"
+    },
+    {
+      "id": "chemical-vapor-deposition",
+      "title": "Chemical vapor deposition",
+      "wordCount": 334,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Chemical_vapor_deposition"
+    },
+    {
+      "id": "chemistry-education",
+      "title": "Chemistry education",
+      "wordCount": 372,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Chemistry_education"
+    },
+    {
+      "id": "chicken-as-food",
+      "title": "Chicken as food",
+      "wordCount": 330,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Chicken_as_food"
+    },
+    {
+      "id": "chocolate",
+      "title": "Chocolate",
+      "wordCount": 449,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Chocolate"
+    },
+    {
+      "id": "circadian-rhythm-sleep-disorder",
+      "title": "Circadian rhythm sleep disorder",
+      "wordCount": 447,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Circadian_rhythm_sleep_disorder"
+    },
+    {
+      "id": "coffee",
+      "title": "Coffee",
+      "wordCount": 439,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Coffee"
+    },
+    {
+      "id": "commodity",
+      "title": "Commodity",
+      "wordCount": 447,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Commodity"
+    },
+    {
+      "id": "compromise",
+      "title": "Compromise",
+      "wordCount": 271,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Compromise"
+    },
+    {
+      "id": "computer",
+      "title": "Computer",
+      "wordCount": 443,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Computer"
+    },
+    {
+      "id": "conflict-between-otto-von-bismarck-and-the-roman-catholic-church",
+      "title": "Conflict between Otto von Bismarck and the Roman Catholic Church",
+      "wordCount": 426,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Conflict_between_Otto_von_Bismarck_and_the_Roman_Catholic_Church"
+    },
+    {
+      "id": "containerization",
+      "title": "Containerization",
+      "wordCount": 424,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Containerization"
+    },
+    {
+      "id": "continuity",
+      "title": "Continuity",
+      "wordCount": 307,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Continuity"
+    },
+    {
+      "id": "convenience-food",
+      "title": "Convenience food",
+      "wordCount": 280,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Convenience_food"
+    },
+    {
+      "id": "correlation",
+      "title": "Correlation",
+      "wordCount": 407,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Correlation"
+    },
+    {
+      "id": "crayola",
+      "title": "Crayola",
+      "wordCount": 280,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Crayola"
+    },
+    {
+      "id": "crying-indian-public-service-announcement",
+      "title": "Crying Indian public service announcement",
+      "wordCount": 444,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Crying_Indian_public_service_announcement"
+    },
+    {
+      "id": "crystallography",
+      "title": "Crystallography",
+      "wordCount": 436,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Crystallography"
+    },
+    {
+      "id": "cuban-art",
+      "title": "Cuban art",
+      "wordCount": 446,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Cuban_art"
+    },
+    {
+      "id": "cultural-depictions-of-ronald-reagan",
+      "title": "Cultural depictions of Ronald Reagan",
+      "wordCount": 445,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Cultural_depictions_of_Ronald_Reagan"
+    },
+    {
+      "id": "cultural-determinism",
+      "title": "Cultural determinism",
+      "wordCount": 416,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Cultural_determinism"
+    },
+    {
+      "id": "culture",
+      "title": "Culture",
+      "wordCount": 446,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Culture"
+    },
+    {
+      "id": "dark-fantasy",
+      "title": "Dark fantasy",
+      "wordCount": 268,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Dark_fantasy"
+    },
+    {
+      "id": "deconstruction",
+      "title": "Deconstruction",
+      "wordCount": 447,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "艺术"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Deconstruction"
+    },
+    {
+      "id": "desert-climate",
+      "title": "Desert climate",
+      "wordCount": 384,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Desert_climate"
+    },
+    {
+      "id": "disability-adjusted-life-year",
+      "title": "Disability-adjusted life year",
+      "wordCount": 275,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Disability-adjusted_life_year"
+    },
+    {
+      "id": "dodge-city",
+      "title": "Dodge City",
+      "wordCount": 268,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Dodge_City"
+    },
+    {
+      "id": "electronic-dance-music",
+      "title": "Electronic dance music",
+      "wordCount": 445,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Electronic_dance_music"
+    },
+    {
+      "id": "electronic-money",
+      "title": "Electronic money",
+      "wordCount": 251,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Electronic_money"
+    },
+    {
+      "id": "emotion",
+      "title": "Emotion",
+      "wordCount": 442,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Emotion"
+    },
+    {
+      "id": "encyclopaedia-hebraica",
+      "title": "Encyclopaedia Hebraica",
+      "wordCount": 401,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "文化"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Encyclopaedia_Hebraica"
+    },
+    {
+      "id": "entrepreneur",
+      "title": "Entrepreneur",
+      "wordCount": 436,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Entrepreneur"
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "wordCount": 421,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Environment"
+    },
+    {
+      "id": "environment-protection-and-biodiversity-conservation-act-1999",
+      "title": "Environment Protection and Biodiversity Conservation Act 1999",
+      "wordCount": 449,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Environment_Protection_and_Biodiversity_Conservation_Act_1999"
+    },
+    {
+      "id": "experience",
+      "title": "Experience",
+      "wordCount": 273,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Experience"
+    },
+    {
+      "id": "extra-time",
+      "title": "Extra time",
+      "wordCount": 295,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Extra_time"
+    },
+    {
+      "id": "flying-inflatable-boat",
+      "title": "Flying inflatable boat",
+      "wordCount": 355,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Flying_inflatable_boat"
+    },
+    {
+      "id": "food",
+      "title": "Food",
+      "wordCount": 435,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Food"
+    },
+    {
+      "id": "food-coloring",
+      "title": "Food coloring",
+      "wordCount": 447,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Food_coloring"
+    },
+    {
+      "id": "food-poisoning",
+      "title": "Food poisoning",
+      "wordCount": 350,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Food_poisoning"
+    },
+    {
+      "id": "free-electron-laser",
+      "title": "Free-electron laser",
+      "wordCount": 446,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Free-electron_laser"
+    },
+    {
+      "id": "genocide",
+      "title": "Genocide",
+      "wordCount": 445,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Genocide"
+    },
+    {
+      "id": "geocaching",
+      "title": "Geocaching",
+      "wordCount": 430,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Geocaching"
+    },
+    {
+      "id": "geographical-renaming",
+      "title": "Geographical renaming",
+      "wordCount": 446,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Geographical_renaming"
+    },
+    {
+      "id": "geography",
+      "title": "Geography",
+      "wordCount": 430,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Geography"
+    },
+    {
+      "id": "global-positioning-system",
+      "title": "Global Positioning System",
+      "wordCount": 443,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Global_Positioning_System"
+    },
+    {
+      "id": "global-sumud-flotilla",
+      "title": "Global Sumud Flotilla",
+      "wordCount": 262,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Global_Sumud_Flotilla"
+    },
+    {
+      "id": "goalkeeper",
+      "title": "Goalkeeper",
+      "wordCount": 392,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Goalkeeper"
+    },
+    {
+      "id": "guillotine",
+      "title": "Guillotine",
+      "wordCount": 444,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Guillotine"
+    },
+    {
+      "id": "health",
+      "title": "Health",
+      "wordCount": 427,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Health"
+    },
+    {
+      "id": "hiking",
+      "title": "Hiking",
+      "wordCount": 416,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Hiking"
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "wordCount": 301,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/History"
+    },
+    {
+      "id": "history-of-agriculture",
+      "title": "History of agriculture",
+      "wordCount": 286,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/History_of_agriculture"
+    },
+    {
+      "id": "history-of-china",
+      "title": "History of China",
+      "wordCount": 439,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/History_of_China"
+    },
+    {
+      "id": "horse-trading",
+      "title": "Horse trading",
+      "wordCount": 295,
+      "estMinutes": 1,
+      "level": "A2",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Horse_trading"
+    },
+    {
+      "id": "human-history",
+      "title": "Human history",
+      "wordCount": 437,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Human_history"
+    },
+    {
+      "id": "human-microbiome",
+      "title": "Human microbiome",
+      "wordCount": 344,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Human_microbiome"
+    },
+    {
+      "id": "human-resources",
+      "title": "Human resources",
+      "wordCount": 254,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Human_resources"
+    },
+    {
+      "id": "insomnia",
+      "title": "Insomnia",
+      "wordCount": 398,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Insomnia"
+    },
+    {
+      "id": "instrumentation",
+      "title": "Instrumentation",
+      "wordCount": 328,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Instrumentation"
+    },
+    {
+      "id": "international-health",
+      "title": "International health",
+      "wordCount": 262,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/International_health"
+    },
+    {
+      "id": "internet",
+      "title": "Internet",
+      "wordCount": 448,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Internet"
+    },
+    {
+      "id": "internet-archive",
+      "title": "Internet Archive",
+      "wordCount": 360,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Internet_Archive"
+    },
+    {
+      "id": "ionization-energy",
+      "title": "Ionization energy",
+      "wordCount": 449,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Ionization_energy"
+    },
+    {
+      "id": "kick",
+      "title": "Kick",
+      "wordCount": 442,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Kick"
+    },
+    {
+      "id": "land",
+      "title": "Land",
+      "wordCount": 349,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Land"
+    },
+    {
+      "id": "landmarks",
+      "title": "Landmarks",
+      "wordCount": 450,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Landmarks"
+    },
+    {
+      "id": "life-expectancy",
+      "title": "Life expectancy",
+      "wordCount": 318,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Life_expectancy"
+    },
+    {
+      "id": "logic",
+      "title": "Logic",
+      "wordCount": 446,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Logic"
+    },
+    {
+      "id": "longevity",
+      "title": "Longevity",
+      "wordCount": 370,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Longevity"
+    },
+    {
+      "id": "magnetic-levitation",
+      "title": "Magnetic levitation",
+      "wordCount": 437,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Magnetic_levitation"
+    },
+    {
+      "id": "market-capitalization",
+      "title": "Market capitalization",
+      "wordCount": 397,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Market_capitalization"
+    },
+    {
+      "id": "medical-diagnosis",
+      "title": "Medical diagnosis",
+      "wordCount": 281,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Medical_diagnosis"
+    },
+    {
+      "id": "meitei-traditional-games",
+      "title": "Meitei traditional games",
+      "wordCount": 435,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "体育"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Meitei_traditional_games"
+    },
+    {
+      "id": "meta-quest-3",
+      "title": "Meta Quest 3",
+      "wordCount": 261,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "科技"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Meta_Quest_3"
+    },
+    {
+      "id": "migraine",
+      "title": "Migraine",
+      "wordCount": 425,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Migraine"
+    },
+    {
+      "id": "mission-statement",
+      "title": "Mission statement",
+      "wordCount": 264,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "商业"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Mission_statement"
+    },
+    {
+      "id": "objectivity-science",
+      "title": "Objectivity (science)",
+      "wordCount": 370,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Objectivity_(science)"
+    },
+    {
+      "id": "obsessive-compulsive-disorder",
+      "title": "Obsessive–compulsive disorder",
+      "wordCount": 435,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Obsessive%E2%80%93compulsive_disorder"
+    },
+    {
+      "id": "occupational-safety-and-health",
+      "title": "Occupational safety and health",
+      "wordCount": 345,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Occupational_safety_and_health"
+    },
+    {
+      "id": "old-style-and-new-style-dates",
+      "title": "Old Style and New Style dates",
+      "wordCount": 443,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Old_Style_and_New_Style_dates"
+    },
+    {
+      "id": "organ-trade",
+      "title": "Organ trade",
+      "wordCount": 442,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "健康"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Organ_trade"
+    },
+    {
+      "id": "philosophy-of-science",
+      "title": "Philosophy of science",
+      "wordCount": 446,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Philosophy_of_science"
+    },
+    {
+      "id": "physical-law",
+      "title": "Physical law",
+      "wordCount": 295,
+      "estMinutes": 1,
+      "level": "B2",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Physical_law"
+    },
+    {
+      "id": "plant-blindness",
+      "title": "Plant blindness",
+      "wordCount": 302,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Plant_blindness"
+    },
+    {
+      "id": "potato",
+      "title": "Potato",
+      "wordCount": 386,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Potato"
+    },
+    {
+      "id": "primary-source",
+      "title": "Primary source",
+      "wordCount": 393,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Primary_source"
+    },
+    {
+      "id": "psychology",
+      "title": "Psychology",
+      "wordCount": 436,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "心理"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Psychology"
+    },
+    {
+      "id": "renewable-energy",
+      "title": "Renewable energy",
+      "wordCount": 449,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Renewable_energy"
+    },
+    {
+      "id": "rice",
+      "title": "Rice",
+      "wordCount": 436,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Rice"
+    },
+    {
+      "id": "right-to-a-healthy-environment",
+      "title": "Right to a healthy environment",
+      "wordCount": 444,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "环境"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Right_to_a_healthy_environment"
+    },
+    {
+      "id": "sahara-pump-theory",
+      "title": "Sahara pump theory",
+      "wordCount": 288,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Sahara_pump_theory"
+    },
+    {
+      "id": "science",
+      "title": "Science",
+      "wordCount": 442,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "科学"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Science"
+    },
+    {
+      "id": "societal-collapse",
+      "title": "Societal collapse",
+      "wordCount": 436,
+      "estMinutes": 2,
+      "level": "B1",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Societal_collapse"
+    },
+    {
+      "id": "surveying",
+      "title": "Surveying",
+      "wordCount": 419,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Surveying"
+    },
+    {
+      "id": "tea",
+      "title": "Tea",
+      "wordCount": 305,
+      "estMinutes": 2,
+      "level": "A2",
+      "topics": [
+        "生活"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Tea"
+    },
+    {
+      "id": "transport",
+      "title": "Transport",
+      "wordCount": 367,
+      "estMinutes": 2,
+      "level": "B2",
+      "topics": [
+        "旅行"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Transport"
+    },
+    {
+      "id": "universal-history",
+      "title": "Universal history",
+      "wordCount": 280,
+      "estMinutes": 1,
+      "level": "B1",
+      "topics": [
+        "历史"
+      ],
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://simple.wikipedia.org/wiki/Universal_history"
+    }
+  ]
+}
