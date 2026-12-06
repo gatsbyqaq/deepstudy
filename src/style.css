@@ -164,8 +164,11 @@ h1 { font-size: 22px; line-height: 30px; font-weight: 600; margin: 8px 0 16px; }
 .w.tap { background: var(--tap-bg); }
 .finish { height: 48px; width: 100%; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font-size: 16px; line-height: 22px; font-weight: 600; margin-top: 48px; }
 .finish:disabled { opacity: 0.4; }
-.article-foot { display: flex; flex-wrap: wrap; margin-top: 24px; font-size: 13px; line-height: 18px; color: var(--text-3); }
-.foot-bit { white-space: nowrap; }
+.article-foot { display: block; margin-top: 24px; font-size: 13px; line-height: 18px; color: var(--text-3); }
+.foot-bit { display: inline; white-space: nowrap; }
+.foot-bit:first-child { margin-right: 0.45em; }
+.sep { display: inline-block; margin: 0 0.45em; }
+.sep:first-child { margin-left: 0; }
 .article-foot a { color: var(--accent); text-decoration: underline; }
 
 .popover {

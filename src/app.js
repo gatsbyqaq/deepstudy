@@ -218,10 +218,18 @@ function renderRead(id) {
     });
   });
   const done = h("button", { class: "finish", type: "button", disabled: (progress.max || 0) < 0.95, onClick: () => go(`/read/${id}/done`) }, "完成");
+  const sourceLink = h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, article.sourceName || "来源");
+  const licenseLink = h("a", { href: article.licenseUrl || "https://creativecommons.org/licenses/by-sa/4.0/", target: "_blank", rel: "noopener" }, article.license || "CC BY-SA 4.0");
+  const originalLink = h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, "原文");
   body.append(h("footer", { class: "article-foot" }, [
-    h("span", { class: "foot-bit" }, ["来源：", h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, article.sourceName || "来源")]),
-    h("span", { class: "foot-bit" }, [" · 许可：", h("a", { href: article.licenseUrl || "https://creativecommons.org/licenses/by-sa/4.0/", target: "_blank", rel: "noopener" }, article.license || "CC BY-SA 4.0")]),
-    h("span", { class: "foot-bit" }, [" · ", h("a", { href: article.sourceUrl, target: "_blank", rel: "noopener" }, "原文")]),
+    h("span", { class: "foot-bit" }, ["来源：", sourceLink]),
+    h("span", { class: "foot-bit" }, [
+      h("span", { class: "sep", "aria-hidden": "true" }, "·"),
+      "许可：",
+      licenseLink,
+      h("span", { class: "sep", "aria-hidden": "true" }, "·"),
+      originalLink,
+    ]),
   ]));
   body.append(done);
   body.style.fontSize = state.settings.fontSize + "px";
@@ -457,7 +465,15 @@ function closeSheet(animate = false) {
   if (!animate || !panel) { scrim?.remove(); panel?.remove(); return; }
   scrim?.classList.add("is-closing");
   panel.classList.add("is-closing");
-  setTimeout(() => { scrim?.remove(); panel.remove(); }, motionMs("--out-ms", 200));
+  let removed = false;
+  const remove = () => {
+    if (removed) return;
+    removed = true;
+    scrim?.remove();
+    panel.remove();
+  };
+  panel.addEventListener("animationend", remove, { once: true });
+  setTimeout(remove, motionMs("--out-ms", 200) + 80);
 }
 
 function openType(event) {
