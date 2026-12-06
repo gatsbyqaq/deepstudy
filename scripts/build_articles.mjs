@@ -19,16 +19,32 @@ const QUERIES = [
   ["科学", "plant"], ["科学", "animal"], ["环境", "water"], ["科技", "energy"],
 ];
 
-const UA = "DeepStudy/0.1 (local reading demo; CC BY-SA excerpts)";
+const UA = "DeepStudyArticleBot/1.0 (educational CC BY-SA excerpt collector; +https://simple.wikipedia.org/)";
+const GAP_MS = 5000;
+let lastCallAt = 0;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 async function wiki(params) {
   const url = "https://simple.wikipedia.org/w/api.php?" + new URLSearchParams({ format: "json", maxlag: "5", ...params });
-  let wait = 1500;
-  for (let attempt = 0; attempt < 6; attempt += 1) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { "User-Agent": UA, Accept: "application/json" } });
+  let backoff = 8000;
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const gap = lastCallAt + GAP_MS - Date.now();
+    if (gap > 0) await sleep(gap);
+    lastCallAt = Date.now();
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(30000),
+      headers: { "User-Agent": UA, "Api-User-Agent": UA, Accept: "application/json" },
+    });
     if (response.status === 429 || response.status === 503) {
-      await new Promise((resolve) => setTimeout(resolve, wait));
-      wait *= 2;
+      const retryAfter = Number(response.headers.get("retry-after"));
+      const delay = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : backoff;
+      console.log("backoff", response.status, `${Math.round(delay / 1000)}s`);
+      await sleep(delay);
+      backoff = Math.min(backoff * 2, 180000);
+      lastCallAt = Date.now();
       continue;
     }
     if (!response.ok) throw new Error("wiki " + response.status);
@@ -80,34 +96,42 @@ function slug(title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 }
 
-async function searchTitles() {
-  const found = new Map();
-  for (const [topic, query] of QUERIES) {
-    const data = await wiki({ action: "query", list: "search", srsearch: query, srlimit: "12", srnamespace: "0" });
-    for (const hit of data.query?.search || []) {
-      if (!found.has(hit.title)) found.set(hit.title, topic);
-    }
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-  }
-  return found;
-}
+const CATEGORIES = [
+  ["健康", "Health"], ["健康", "Medicine"], ["健康", "Diseases"],
+  ["文化", "Culture"], ["文化", "Languages"], ["文化", "Music"],
+  ["旅行", "Geography"], ["旅行", "Transport"], ["旅行", "Countries"],
+  ["体育", "Sports"], ["体育", "Olympics"],
+  ["商业", "Business"], ["商业", "Economics"],
+  ["心理", "Psychology"],
+  ["历史", "History"],
+  ["环境", "Environment"], ["环境", "Climate"], ["环境", "Ecology"],
+  ["生活", "Food"], ["生活", "Everyday life"],
+  ["艺术", "Art"], ["艺术", "Literature"],
+  ["科技", "Technology"], ["科技", "Computing"],
+  ["科学", "Science"], ["科学", "Biology"], ["科学", "Physics"], ["科学", "Chemistry"],
+];
 
-async function extracts(titles) {
-  const pages = [];
-  for (let i = 0; i < titles.length; i += 8) {
-    const batch = titles.slice(i, i + 8);
+async function listTitles(topic, category) {
+  const titles = [];
+  let cont = {};
+  for (let page = 0; page < 3 && titles.length < 40; page += 1) {
     const data = await wiki({
       action: "query",
-      prop: "extracts|info",
-      explaintext: "1",
-      inprop: "url",
-      titles: batch.join("|"),
-      redirects: "1",
+      list: "categorymembers",
+      cmtitle: `Category:${category}`,
+      cmlimit: "20",
+      cmtype: "page",
+      cmnamespace: "0",
+      ...cont,
     });
-    pages.push(...Object.values(data.query?.pages || {}));
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    for (const member of data.query?.categorymembers || []) {
+      if (/^List of /i.test(member.title) || /\(disambiguation\)$/i.test(member.title)) continue;
+      titles.push([member.title, topic]);
+    }
+    if (!data.continue) break;
+    cont = data.continue;
   }
-  return pages;
+  return titles;
 }
 
 function pack(title, topic, extract, url, dict) {
@@ -116,13 +140,15 @@ function pack(title, topic, extract, url, dict) {
   let count = 0;
   for (const sentence of parts) {
     const next = words(sentence);
-    if (count >= 250 && count + next > 450) break;
-    if (count + next > 470) continue;
+    if (next > 450) continue;
+    if (count + next > 450) {
+      if (count >= 250) break;
+      continue;
+    }
     chosen.push(sentence);
     count += next;
-    if (count >= 450) break;
   }
-  if (count < 250 || count > 460 || chosen.length < 4) return null;
+  if (count < 250 || count > 450 || chosen.length < 4) return { reject: count, sentences: chosen.length };
   const text = chosen.join(" ");
   const paragraphs = [];
   for (let i = 0; i < chosen.length; i += 3) paragraphs.push(chosen.slice(i, i + 3));
@@ -156,37 +182,97 @@ function pack(title, topic, extract, url, dict) {
 }
 
 const dict = JSON.parse(fs.readFileSync(path.join(ROOT, "public/dict.json"), "utf8"));
-const titles = await searchTitles();
-console.log("titles", titles.size);
-const articles = [];
-const seen = new Set();
-const names = [...titles.keys()];
-for (let i = 0; i < names.length && articles.length < 150; i += 6) {
-  const batch = names.slice(i, i + 6);
-  let pages = [];
+const existingPayload = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/articles.json"), "utf8"));
+const articles = [...(existingPayload.articles || [])];
+const seen = new Set(articles.map((article) => article.id));
+const seenTitles = new Set(articles.map((article) => article.title));
+const counts = {};
+for (const article of articles) counts[article.topics[0]] = (counts[article.topics[0]] || 0) + 1;
+const CAP = 13;
+
+function writeOut() {
+  articles.sort((a, b) => a.title.localeCompare(b.title));
+  const payload = {
+    source: {
+      name: "Simple English Wikipedia",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      note: "Sentence-bounded excerpts of 250–450 words. Adapted from Simple English Wikipedia by Wikipedia contributors. CC BY-SA 4.0.",
+    },
+    articles,
+  };
+  fs.writeFileSync(path.join(ROOT, "src/data/articles.json"), JSON.stringify(payload));
+  const manifest = {
+    source: payload.source,
+    count: articles.length,
+    items: articles.map(({ id, title, wordCount, estMinutes, level, topics, license, sourceUrl }) => ({ id, title, wordCount, estMinutes, level, topics, license, sourceUrl })),
+  };
+  fs.writeFileSync(path.join(ROOT, "content/manifest-150.json"), JSON.stringify(manifest, null, 2) + "\n");
+}
+
+async function consider(title, topic) {
+  if (articles.length >= 150 || (counts[topic] || 0) >= CAP) return;
+  if (seenTitles.has(title) || /^List of /i.test(title) || /\(disambiguation\)$/i.test(title)) return;
+  let page;
   try {
     const data = await wiki({
       action: "query",
       prop: "extracts|info",
       explaintext: "1",
       inprop: "url",
-      titles: batch.join("|"),
+      titles: title,
       redirects: "1",
     });
-    pages = Object.values(data.query?.pages || {});
+    page = Object.values(data.query?.pages || {})[0];
   } catch (error) {
-    console.log("skip batch", error.message);
+    console.log("page skip", title, error.message);
+    return;
   }
-  for (const page of pages) {
-    if (!page.extract || page.missing != null) continue;
-    const topic = titles.get(page.title) || "生活";
-    const article = pack(page.title, topic, page.extract, page.fullurl || `https://simple.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, "_"))}`, dict);
-    if (!article || seen.has(article.id)) continue;
-    seen.add(article.id);
-    articles.push(article);
+  if (!page?.extract || page.missing != null) return;
+  const article = pack(page.title, topic, page.extract, page.fullurl || `https://simple.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, "_"))}`, dict);
+  if (article?.reject) {
+    console.log("reject", topic, article.reject, article.sentences, page.title);
+    return;
   }
-  console.log("batch", i, "kept", articles.length);
-  await new Promise((resolve) => setTimeout(resolve, 800));
+  if (!article || seen.has(article.id)) return;
+  seen.add(article.id);
+  seenTitles.add(page.title);
+  articles.push(article);
+  counts[topic] = (counts[topic] || 0) + 1;
+  if (articles.length % 5 === 0) writeOut();
+  console.log("kept", articles.length, topic, article.wordCount, article.level, article.title);
+}
+
+console.log("start", articles.length, JSON.stringify(counts));
+for (const [topic, category] of CATEGORIES) {
+  if (articles.length >= 150 || (counts[topic] || 0) >= CAP) continue;
+  let titles = [];
+  try {
+    titles = await listTitles(topic, category);
+  } catch (error) {
+    console.log("category skip", category, error.message);
+    continue;
+  }
+  console.log("category", category, titles.length);
+  for (const [title, itemTopic] of titles) {
+    if (articles.length >= 150 || (counts[itemTopic] || 0) >= CAP) break;
+    await consider(title, itemTopic);
+  }
+}
+for (const [topic, query] of QUERIES) {
+  if (articles.length >= 150 || (counts[topic] || 0) >= CAP) continue;
+  let hits = [];
+  try {
+    const data = await wiki({ action: "query", list: "search", srsearch: query, srlimit: "15", srnamespace: "0" });
+    hits = data.query?.search || [];
+  } catch (error) {
+    console.log("search skip", query, error.message);
+    continue;
+  }
+  for (const hit of hits) {
+    if (articles.length >= 150 || (counts[topic] || 0) >= CAP) break;
+    await consider(hit.title, topic);
+  }
 }
 articles.sort((a, b) => a.title.localeCompare(b.title));
 if (articles.length < 10) {

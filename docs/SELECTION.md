@@ -70,7 +70,7 @@ https://github.com/skywind3000/ECDICT#词形变化
 - 许可：https://creativecommons.org/licenses/by-sa/4.0/
 - 站点：https://simple.wikipedia.org/
 - 说明：`content/LICENSE.md`
-- 已入库 31 篇（词数都在 250–450，等级 A2/B1/B2，覆盖 12 个主题里的大部分）。清单 `content/manifest-150.json`。
-- 脚本 `node scripts/build_articles.mjs` 会继续向 150 篇收。这次再拉时 Wikimedia API 返回 429，没有继续下载。
+- 已入库 150 篇。词数都在 250–450，等级 A2/B1/B2。12 个主题各 12 或 13 篇。清单 `content/manifest-150.json`。
+- 补齐时按 Wikimedia 的限流：带 User-Agent，成功请求间隔 5 秒，429/503 按 Retry-After 或 8 秒起指数退避。脚本是 `node scripts/build_articles.mjs`。
 
 没有抓 NYT、BBC 或其他有版权的新闻正文。

@@ -1,6 +1,6 @@
 # DeepStudy
 
-给中国用户用的英语阅读练习。起点 CET-4。界面按设计稿：今日、阅读器、知识库、复习、推送设置。文章是 Simple English Wikipedia 的 CC BY-SA 4.0 摘录（目前 31 篇，250–450 词，A2–B2）。不抓有版权的正文，不接模型密钥，也不开通线上 Supabase。
+给中国用户用的英语阅读练习。起点 CET-4。界面按设计稿：今日、阅读器、知识库、复习、推送设置。文章是 Simple English Wikipedia 的 CC BY-SA 4.0 摘录（150 篇，250–450 词，A2–B2）。不抓有版权的正文，不接模型密钥，也不开通线上 Supabase。
 
 仍不清楚的地方在 [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)。选型在 [docs/SELECTION.md](docs/SELECTION.md)。文章许可在 [content/LICENSE.md](content/LICENSE.md)。
 
